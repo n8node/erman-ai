@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import styles from "./page.module.css";
+import { toReferenceAtlasModel } from "./referenceAtlasModel";
 
 const AtlasScene = dynamic(() => import("./AtlasScene"), { ssr: false });
 
@@ -93,19 +94,8 @@ export default function FamilyAtlasPage() {
     setDossierOpen(true);
     setSearch("");
   };
-  const scenePeople = useMemo(() => people.slice(0, 114).map((person) => ({
-    id: person.id,
-    label: person.name || person.shortName || person.legacyId,
-    generation: person.generation,
-    branch: person.branch,
-    usBranch: person.usBranch,
-    position: person.position,
-    years: person.years,
-    place: person.place,
-    mediaCount: person.mediaCount,
-    size: person.size,
-    color: undefined,
-  })), [people]);
+  const referenceModel = useMemo(() => toReferenceAtlasModel(people.slice(0, 114), relationships), [people, relationships]);
+  const scenePeople = referenceModel.people;
 
   const focusedIds = useMemo(() => {
     if (!focusBranch || !selectedPersonId) return null;
