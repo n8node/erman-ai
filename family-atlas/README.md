@@ -23,7 +23,7 @@ read-only reference data and is never modified by this project.
 - [~] Migrations/timeline API (read-only public endpoints are available; full API remains)
 - [ ] Real Three.js scene from legacy `FAMILY/app.js`
 - [ ] Real 2D tree and globe
-- [~] Frontend shell connected to people API; remaining API-backed views remain
+- [~] Frontend shell connected to people, relationships, facts, migrations and timeline APIs; visual modes remain
 - [ ] English/Russian i18n
 - [x] Nginx route for `family.erman.ai`
 - [ ] Admin/editor interface
