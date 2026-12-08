@@ -44,23 +44,26 @@ export default function FamilyAtlasPage() {
 
   useEffect(() => {
     let cancelled = false;
-    Promise.all(["people?limit=114", "relationships", "facts", "migrations", "timeline?limit=200"].map(async (path) => {
-      const response = await fetch(`/api/family/${path}`, { cache: "no-store" });
-      if (!response.ok) throw new Error("Family API unavailable");
-      return response.json() as Promise<ApiResponse<unknown>>;
-    }))
-      .then(([peopleData, relationshipsData, factsData, migrationsData, timelineData]) => {
-        if (cancelled) return;
-        setPeople((peopleData.items || []) as Person[]);
-        setRelationships((relationshipsData.items || []) as Relationship[]);
-        setFacts((factsData.items || []) as Fact[]);
-        setMigrations((migrationsData.items || []) as Migration[]);
-        setTimeline((timelineData.items || []) as TimelineEvent[]);
-        setApiState(`${peopleData.items?.length || 0} человек · ${factsData.items?.length || 0} фактов · API подключён`);
-      })
-      .catch(() => {
-        if (!cancelled) setApiState("Демонстрационные данные · API недоступен");
-      });
+    const load = async <T,>(path: string, fallback: T[], apply: (items: T[]) => void) => {
+      try {
+        const response = await fetch(`/api/family/${path}`, { cache: "no-store" });
+        if (!response.ok) throw new Error(`Family API ${path} unavailable`);
+        const data = await response.json() as ApiResponse<T>;
+        if (!cancelled) apply(data.items || []);
+        return data.items || [];
+      } catch {
+        return fallback;
+      }
+    };
+    void Promise.all([
+      load<Person>("people?limit=114", [], (items) => setPeople(items)),
+      load<Relationship>("relationships", [], (items) => setRelationships(items)),
+      load<Fact>("facts", [], (items) => setFacts(items)),
+      load<Migration>("migrations", [], (items) => setMigrations(items)),
+      load<TimelineEvent>("timeline?limit=200", [], (items) => setTimeline(items)),
+    ]).then(([loadedPeople, , loadedFacts]) => {
+      if (!cancelled) setApiState(`${loadedPeople.length} человек · ${loadedFacts.length} фактов · API подключён`);
+    });
     return () => { cancelled = true; };
   }, []);
 
@@ -120,7 +123,7 @@ export default function FamilyAtlasPage() {
   return <main className={styles.app}>
     <header className={styles.header}><div><h1>Семья Эрман · 3D-атлас связей</h1><p>Бахмут · Харьков · Москва · Нью-Йорк · Детройт · Флорида</p><small>{apiState} · {sessionState}</small></div><div className={styles.toolbar}><div className={styles.searchWrap}><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Поиск по карте..." aria-label="Search atlas" />{searchResults.length > 0 && <div className={styles.searchResults}>{searchResults.map((person) => <button key={person.id} onClick={() => selectPerson(person)}>{person.name || person.shortName || person.legacyId}</button>)}</div>}</div><a href="/auth/login">Войти через erman.ai</a>{views.map((item) => <button key={item} className={view === item ? styles.active : ""} onClick={() => setView(item)}>{item}</button>)}<button className={sideView ? styles.active : ""} onClick={() => setSideView((value) => !value)}>По поколениям</button><button className={autoRotate ? styles.active : ""} onClick={() => setAutoRotate((value) => !value)}>Вращение</button><button className={showLabels ? styles.active : ""} onClick={() => setShowLabels((value) => !value)}>Подписи</button><button onClick={() => { setView(views[0]); setFocusBranch(false); setSideView(false); setAutoRotate(false); }}>Общий вид</button></div></header>
     <aside className={styles.filters}><h2>Фильтры и связи <span>{people.length || 114} / 114</span></h2><label>Фильтр по фамилиям</label>{filters.map((item) => <button key={item} onClick={() => { if (item === "Все фамилии") { setFocusBranch(false); return; } const person = people.find((candidate) => `${candidate.name || ""} ${candidate.shortName || ""}`.toLowerCase().includes(item.replace("Современная ветвь", "").toLowerCase())); if (person) selectPerson(person); }}>{item}</button>)}<label>Доказательная база</label><button className={proofFilter === "all" ? styles.selected : ""} onClick={() => setProofFilter("all")}>Все факты</button><button className={proofFilter === "documentary" ? styles.selected : ""} onClick={() => setProofFilter("documentary")}>Документальные</button><button className={proofFilter === "logic" ? styles.selected : ""} onClick={() => setProofFilter("logic")}>Логика / гипотезы</button><label>Линии связей</label>{[["parent","Родитель → Ребёнок"],["spouse","Супруги"],["sibling","Братья / Сёстры"],["uncle","Дядя / тётя"],["hypothesis","Гипотеза"]].map(([type, label]) => <button key={type} className={activeEdgeTypes.includes(type) ? styles.selected : ""} onClick={() => toggleEdge(type)}>{label}</button>)}</aside>
-    <section className={styles.canvas} aria-label={`${view} Family Atlas`}>{view === "3D-карта" && <AtlasSceneBoundary><AtlasScene people={scenePeople} edges={relationships} selectedId={selectedPersonId} state={sceneState} onSelect={(id) => { const person = people.find((item) => item.id === id); if (person) selectPerson(person); }} onHover={setHoveredId} onEdgeHover={(edge) => setHoveredEdge(edge as Relationship | null)} /></AtlasSceneBoundary>}{view === "2D-дерево" && <div className={styles.treeView}><div>Гилель Эрман</div><span>↓</span><button onClick={() => setSelected("Самуил (Шмуль) Эрман")}>Самуил Эрман</button><span>→</span><button onClick={() => setSelected("София Эрман")}>София Эрман</button></div>}{view === "Глобус и время" && <div className={styles.globeView}><div className={styles.globe} /><p>Историческая география · {selectedMigration?.stops.length || 0} перемещений</p></div>}<div className={styles.viewLabel}>{hoveredEdge ? `${hoveredEdge.type}: ${hoveredEdge.note || "Связь"}` : hoveredId ? people.find((person) => person.id === hoveredId)?.name : focusBranch ? `Фокус: ${selected}` : view}</div></section>
+    <section className={styles.canvas} aria-label={`${view} Family Atlas`}>{view === "3D-карта" && <AtlasSceneBoundary><AtlasScene className={styles.atlasScene} people={scenePeople} edges={relationships} selectedId={selectedPersonId} state={sceneState} onSelect={(id) => { const person = people.find((item) => item.id === id); if (person) selectPerson(person); }} onHover={setHoveredId} onEdgeHover={(edge) => setHoveredEdge(edge as Relationship | null)} /></AtlasSceneBoundary>}{view === "2D-дерево" && <div className={styles.treeView}><div>Гилель Эрман</div><span>↓</span><button onClick={() => setSelected("Самуил (Шмуль) Эрман")}>Самуил Эрман</button><span>→</span><button onClick={() => setSelected("София Эрман")}>София Эрман</button></div>}{view === "Глобус и время" && <div className={styles.globeView}><div className={styles.globe} /><p>Историческая география · {selectedMigration?.stops.length || 0} перемещений</p></div>}<div className={styles.viewLabel}>{hoveredEdge ? `${hoveredEdge.type}: ${hoveredEdge.note || "Связь"}` : hoveredId ? people.find((person) => person.id === hoveredId)?.name : focusBranch ? `Фокус: ${selected}` : view}</div></section>
     {dossierOpen && <aside className={styles.dossier}><button className={styles.close} onClick={() => { setDossierOpen(false); setSelected(""); setFocusBranch(false); setHoveredId(null); setHoveredEdge(null); }} aria-label="Закрыть dossier">×</button><div className={styles.badges}>Семья: Эрман · Документально</div><h2>{selected}</h2><p>{selectedPerson?.years || "1866 / фев. 1867 — 10.12.1945"}</p><p>Бахмут → Нью-Йорк → Детройт → Флорида</p><p className={styles.summary}>{selectedPerson?.summary || "Младший брат Гилеля Эрмана. Главный «мост» в США; основатель детройтской ветви."}</p><button className={styles.focus} onClick={() => setFocusBranch((value) => !value)}>{focusBranch ? "Сбросить фокус" : "Фокус на ветке"}</button><nav><button className={activeTab === "facts" ? styles.tab : ""} onClick={() => setActiveTab("facts")}>Факты ({selectedFacts.length})</button><button className={activeTab === "scans" ? styles.tab : ""} onClick={() => setActiveTab("scans")}>Сканы ({media.length})</button><button className={activeTab === "links" ? styles.tab : ""} onClick={() => setActiveTab("links")}>Связи ({selectedConnections.length})</button></nav><article>{activeTab === "facts" && <><b>Документально</b><h3>{selectedFacts[0]?.type || "Исторический факт"}</h3><p>{selectedFacts[0]?.text || "Факты и источники загружаются через Family API с серверной проверкой visibility."}</p></>}{activeTab === "scans" && <div className={styles.mediaGrid}>{media.length ? media.map((item) => <a key={item.id} href={`/api/family/media/${item.id}`} target="_blank" rel="noreferrer"><img src={`/api/family/media/${item.id}`} alt={item.title || item.legacyId || "Family media"} loading="lazy" /><span>{item.title || item.legacyId}</span></a>) : <p>Для выбранного человека media не найдено.</p>}</div>}{activeTab === "links" && <><b>Связи</b><p>{selectedConnections.length ? `${selectedConnections.length} связей загружено через Family API.` : "Связи для выбранного человека не найдены."}</p></>}{selectedMigration && <small>{selectedMigration.stops.length} исторических перемещений · {timeline.length} событий в timeline</small>}</article></aside>}
   </main>;
 }
