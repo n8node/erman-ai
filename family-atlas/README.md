@@ -16,7 +16,7 @@ read-only reference data and is never modified by this project.
 
 ## Family Atlas roadmap status
 
-- [ ] SSO handoff through `erman.ai` (token contract is prepared; issuer flow pending)
+- [~] SSO handoff through `erman.ai` (issuer-side one-time code/token flow is ready; Family callback/exchange and cookie remain)
 - [x] `family_memberships` middleware for protected routes
 - [ ] Authorized Family media delivery
 - [ ] Signed URLs/private media storage

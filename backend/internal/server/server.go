@@ -175,6 +175,7 @@ func New(cfg *config.Config, db *repository.Postgres, logger *slog.Logger) *Serv
 	billingHandler := handler.NewBillingHandler(billingSvc, checkoutSvc, planRepo, runRepo)
 	toolsHandler := handler.NewToolsHandler(planRepo, runRepo, billingSvc, geologicalJournalSvc, audioTranscriptionSvc, videoTranscriptionSvc)
 	workspaceOIDCHandler := handler.NewWorkspaceOIDCHandler(userRepo, cfg)
+	familySSOHandler := handler.NewFamilySSOHandler(userRepo, cfg)
 	geologicalJournalHandler := handler.NewGeologicalJournalHandler(geologicalJournalSvc)
 	geologicalJournalDocumentSvc := service.NewGeologicalJournalDocumentService(cfg.GeologicalJournalAssetsDir, geologicalJournalSvc, logger)
 	geologicalJournalDocumentSvc.StartWorker(context.Background(), cfg.GeologicalJournalWorkerConcurrency)
@@ -223,6 +224,10 @@ func New(cfg *config.Config, db *repository.Postgres, logger *slog.Logger) *Serv
 			oidc.With(authMW.Required, authMW.SuperAdmin).Get("/authorize", workspaceOIDCHandler.Authorize)
 			oidc.Post("/token", workspaceOIDCHandler.Token)
 			oidc.Get("/userinfo", workspaceOIDCHandler.UserInfo)
+		})
+		api.Route("/family/sso", func(sso chi.Router) {
+			sso.With(authMW.Required).Get("/authorize", familySSOHandler.Authorize)
+			sso.Post("/token", familySSOHandler.Token)
 		})
 
 		api.Route("/auth", func(auth chi.Router) {

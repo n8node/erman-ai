@@ -66,6 +66,11 @@ type Config struct {
 	WorkspaceOIDCPrivateKeyB64 string `env:"WORKSPACE_OIDC_PRIVATE_KEY_B64"`
 	WorkspaceOIDCRedirectURI   string `env:"WORKSPACE_OIDC_REDIRECT_URI"`
 
+	FamilySSOClientID     string `env:"FAMILY_SSO_CLIENT_ID" envDefault:"family-atlas"`
+	FamilySSOClientSecret string `env:"FAMILY_SSO_CLIENT_SECRET"`
+	FamilySSORedirectURI  string `env:"FAMILY_SSO_REDIRECT_URI" envDefault:"https://family.erman.ai/auth/callback"`
+	FamilySSOSharedSecret string `env:"FAMILY_SSO_SHARED_SECRET"`
+
 	startedAt time.Time
 }
 
