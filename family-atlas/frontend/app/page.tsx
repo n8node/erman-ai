@@ -93,7 +93,7 @@ export default function FamilyAtlasPage() {
     setDossierOpen(true);
     setSearch("");
   };
-  const scenePeople = people.slice(0, 114).map((person, index) => ({
+  const scenePeople = useMemo(() => people.slice(0, 114).map((person) => ({
     id: person.id,
     label: person.name || person.shortName || person.legacyId,
     generation: person.generation,
@@ -104,8 +104,8 @@ export default function FamilyAtlasPage() {
     place: person.place,
     mediaCount: person.mediaCount,
     size: person.size,
-    color: index % 3 === 0 ? 0xdcb45a : 0x8ca8b8,
-  }));
+    color: undefined,
+  })), [people]);
 
   const focusedIds = useMemo(() => {
     if (!focusBranch || !selectedPersonId) return null;
