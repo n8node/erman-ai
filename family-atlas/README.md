@@ -11,8 +11,9 @@ read-only reference data and is never modified by this project.
 - snapshot validation and importer dry-run are available without a database;
 - Family services are deliberately separate from the root Erman AI Compose
   project.
-- protected media routes now require a signed Family session token and an
-  active `family_memberships` row; private storage delivery is still pending.
+- protected media metadata routes now require a signed Family session token and
+  an active `family_memberships` row; private binary storage delivery is still
+  pending.
 
 Family SSO runtime configuration must contain the same client credentials as
 the Erman AI backend. Keep these values only in the deployment `.env`:
@@ -33,7 +34,7 @@ only and must never be exposed as `NEXT_PUBLIC_*` variables.
 
 - [~] SSO handoff through `erman.ai` (issuer, PKCE callback, server-side exchange and host-only cookie are ready; membership provisioning and DB integration tests remain)
 - [x] `family_memberships` middleware for protected routes
-- [ ] Authorized Family media delivery
+- [~] Authorized Family media delivery (membership-protected metadata endpoint is ready; binary delivery remains pending)
 - [ ] Signed URLs/private media storage
 - [~] Migrations/timeline API (read-only public endpoints are available; full API remains)
 - [ ] Real Three.js scene from legacy `FAMILY/app.js`

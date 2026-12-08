@@ -100,6 +100,17 @@ type timelineEvent struct {
 	SortOrder   int     `json:"sortOrder"`
 }
 
+type mediaMetadata struct {
+	ID                 string  `json:"id"`
+	LegacyID           *string `json:"legacyId,omitempty"`
+	MediaCategory      string  `json:"mediaCategory"`
+	MimeType           *string `json:"mimeType,omitempty"`
+	Title              *string `json:"title,omitempty"`
+	Caption            *string `json:"caption,omitempty"`
+	Visibility         string  `json:"visibility"`
+	RequiresMembership bool    `json:"requiresMembership"`
+}
+
 func main() {
 	ctx := context.Background()
 	db, err := openDatabase(ctx, os.Getenv("FAMILY_DATABASE_URL"))
@@ -285,12 +296,39 @@ func scanPeople(rows pgx.Rows) ([]person, error) {
 }
 
 func (a *app) protectedMedia(w http.ResponseWriter, r *http.Request) {
-	identity, ok := identityFromContext(r.Context())
-	if !ok {
+	if _, ok := identityFromContext(r.Context()); !ok {
 		writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "authentication_required"})
 		return
 	}
-	writeJSON(w, http.StatusNotImplemented, map[string]string{"error": "private_media_storage_not_configured", "id": chi.URLParam(r, "id"), "membershipId": identity.MembershipID})
+	if a.db == nil {
+		writeJSON(w, http.StatusServiceUnavailable, map[string]string{"error": "database_not_configured"})
+		return
+	}
+
+	query := `SELECT id::text, legacy_id, media_category, mime_type, title, caption, visibility::text, requires_membership FROM family_media WHERE deleted_at IS NULL AND (id::text = $1 OR legacy_id = $1) LIMIT 1`
+	var item mediaMetadata
+	err := a.db.QueryRow(r.Context(), query, chi.URLParam(r, "id")).Scan(
+		&item.ID,
+		&item.LegacyID,
+		&item.MediaCategory,
+		&item.MimeType,
+		&item.Title,
+		&item.Caption,
+		&item.Visibility,
+		&item.RequiresMembership,
+	)
+	if errors.Is(err, pgx.ErrNoRows) {
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": "media_not_found"})
+		return
+	}
+	if err != nil {
+		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "media_query_failed"})
+		return
+	}
+
+	// Do not expose storage_key or construct a public file URL here. Binary
+	// delivery will be added only after a private storage adapter is configured.
+	writeJSON(w, http.StatusOK, item)
 }
 
 func (a *app) requireMembership(next http.Handler) http.Handler {
