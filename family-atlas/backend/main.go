@@ -2,8 +2,11 @@ package main
 
 import (
 	"context"
+	"crypto/hmac"
+	"crypto/sha256"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"log"
 	"net/http"
 	"os"
@@ -110,6 +113,12 @@ type mediaMetadata struct {
 	Caption            *string `json:"caption,omitempty"`
 	Visibility         string  `json:"visibility"`
 	RequiresMembership bool    `json:"requiresMembership"`
+	URL                string  `json:"url,omitempty"`
+}
+
+type mediaRow struct {
+	mediaMetadata
+	StorageKey string
 }
 
 func mediaFilePath(root, storageKey string) (string, error) {
@@ -150,8 +159,11 @@ func main() {
 		r.Get("/facts", service.facts)
 		r.Get("/migrations", service.migrations)
 		r.Get("/timeline", service.timeline)
+		r.With(service.requireMembership).Get("/people/{id}/media", service.personMedia)
 		r.With(service.requireMembership).Get("/media/{id}", service.protectedMedia)
 		r.With(service.requireMembership).Head("/media/{id}", service.protectedMedia)
+		r.With(service.requireMembership).Get("/media/{id}/signed-url", service.signedMediaURL)
+		r.Get("/media/{id}/signed", service.signedMedia)
 	})
 
 	port := os.Getenv("PORT")
@@ -379,6 +391,121 @@ func (a *app) protectedMedia(w http.ResponseWriter, r *http.Request) {
 		if readErr == nil || n > 0 {
 			contentType = http.DetectContentType(header[:n])
 		}
+	}
+	w.Header().Set("Content-Type", contentType)
+	w.Header().Set("Content-Disposition", `inline; filename="`+filepath.Base(path)+`"`)
+	w.Header().Set("X-Content-Type-Options", "nosniff")
+	w.Header().Set("Cache-Control", "private, no-store")
+	http.ServeFile(w, r, path)
+}
+
+func (a *app) personMedia(w http.ResponseWriter, r *http.Request) {
+	if a.db == nil {
+		writeJSON(w, http.StatusServiceUnavailable, map[string]string{"error": "database_not_configured"})
+		return
+	}
+	rows, err := a.db.Query(r.Context(), `SELECT m.id::text, m.legacy_id, m.media_category, m.mime_type, m.title, m.caption, m.visibility::text, m.requires_membership FROM family_media m JOIN family_person_media pm ON pm.media_id=m.id WHERE pm.person_id::text=$1 AND m.deleted_at IS NULL ORDER BY pm.sort_order, m.title`, chi.URLParam(r, "id"))
+	if err != nil {
+		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "media_query_failed"})
+		return
+	}
+	defer rows.Close()
+	items := []mediaMetadata{}
+	for rows.Next() {
+		var item mediaMetadata
+		if err := rows.Scan(&item.ID, &item.LegacyID, &item.MediaCategory, &item.MimeType, &item.Title, &item.Caption, &item.Visibility, &item.RequiresMembership); err != nil {
+			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "media_scan_failed"})
+			return
+		}
+		item.URL = "/api/family/media/" + item.ID
+		items = append(items, item)
+	}
+	if err := rows.Err(); err != nil {
+		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "media_scan_failed"})
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"items": items})
+}
+
+func (a *app) signedMediaURL(w http.ResponseWriter, r *http.Request) {
+	if a.db == nil {
+		writeJSON(w, http.StatusServiceUnavailable, map[string]string{"error": "database_not_configured"})
+		return
+	}
+	var id string
+	err := a.db.QueryRow(r.Context(), `SELECT id::text FROM family_media WHERE deleted_at IS NULL AND (id::text=$1 OR legacy_id=$1) LIMIT 1`, chi.URLParam(r, "id")).Scan(&id)
+	if errors.Is(err, pgx.ErrNoRows) {
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": "media_not_found"})
+		return
+	}
+	if err != nil {
+		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "media_query_failed"})
+		return
+	}
+	expires := time.Now().Add(5 * time.Minute).Unix()
+	signature := mediaSignature(a.sessionSecret, id, expires)
+	writeJSON(w, http.StatusOK, map[string]any{"url": "/api/family/media/" + id + "/signed?expires=" + strconv.FormatInt(expires, 10) + "&signature=" + signature, "expiresAt": expires})
+}
+
+func (a *app) signedMedia(w http.ResponseWriter, r *http.Request) {
+	id := chi.URLParam(r, "id")
+	expires, err := strconv.ParseInt(r.URL.Query().Get("expires"), 10, 64)
+	if err != nil || expires < time.Now().Unix() || !hmac.Equal([]byte(r.URL.Query().Get("signature")), []byte(mediaSignature(a.sessionSecret, id, expires))) {
+		writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "invalid_media_signature"})
+		return
+	}
+	// Signed URLs are capabilities, but the backing media route remains the
+	// single implementation of root/symlink/content checks. The capability is
+	// accepted only here and is never forwarded to storage.
+	if a.db == nil {
+		writeJSON(w, http.StatusServiceUnavailable, map[string]string{"error": "database_not_configured"})
+		return
+	}
+	var item mediaMetadata
+	var storageKey string
+	err = a.db.QueryRow(r.Context(), `SELECT id::text, legacy_id, storage_key, media_category, mime_type, title, caption, visibility::text, requires_membership FROM family_media WHERE deleted_at IS NULL AND (id::text=$1 OR legacy_id=$1) LIMIT 1`, id).Scan(&item.ID, &item.LegacyID, &storageKey, &item.MediaCategory, &item.MimeType, &item.Title, &item.Caption, &item.Visibility, &item.RequiresMembership)
+	if errors.Is(err, pgx.ErrNoRows) {
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": "media_not_found"})
+		return
+	}
+	if err != nil {
+		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "media_query_failed"})
+		return
+	}
+	servePrivateMedia(w, r, item, storageKey)
+}
+
+func mediaSignature(secret []byte, id string, expires int64) string {
+	mac := hmac.New(sha256.New, secret)
+	_, _ = mac.Write([]byte(id + ":" + strconv.FormatInt(expires, 10)))
+	return fmt.Sprintf("%x", mac.Sum(nil))
+}
+
+func servePrivateMedia(w http.ResponseWriter, r *http.Request, item mediaMetadata, storageKey string) {
+	root := strings.TrimSpace(os.Getenv("FAMILY_MEDIA_ROOT"))
+	path, err := mediaFilePath(root, storageKey)
+	if err != nil {
+		writeJSON(w, http.StatusServiceUnavailable, map[string]string{"error": "private_media_storage_not_configured"})
+		return
+	}
+	info, err := os.Stat(path)
+	if err != nil || info.IsDir() {
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": "media_file_not_found"})
+		return
+	}
+	resolvedRoot, rootErr := filepath.EvalSymlinks(root)
+	resolvedPath, pathErr := filepath.EvalSymlinks(path)
+	if rootErr != nil || pathErr != nil {
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": "media_file_not_found"})
+		return
+	}
+	if _, err := mediaFilePath(resolvedRoot, strings.TrimPrefix(resolvedPath, resolvedRoot+string(filepath.Separator))); err != nil {
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": "media_file_not_found"})
+		return
+	}
+	contentType := "application/octet-stream"
+	if item.MimeType != nil && strings.TrimSpace(*item.MimeType) != "" {
+		contentType = *item.MimeType
 	}
 	w.Header().Set("Content-Type", contentType)
 	w.Header().Set("Content-Disposition", `inline; filename="`+filepath.Base(path)+`"`)
