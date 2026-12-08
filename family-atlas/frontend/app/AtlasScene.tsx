@@ -64,7 +64,19 @@ export default function AtlasScene({ people, edges, selectedId, state, onSelect,
     } else {
       camera.position.copy(homePosition);
     }
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    const probe = document.createElement("canvas");
+    let renderer: THREE.WebGLRenderer;
+    try {
+      const webgl = probe.getContext("webgl2") || probe.getContext("webgl");
+      if (!webgl) throw new Error("WebGL не поддерживается этим браузером или отключён");
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, canvas: probe });
+    } catch (error) {
+      const fallback = document.createElement("div");
+      fallback.style.cssText = "display:grid;place-items:center;width:100%;height:100%;min-height:100vh;padding:24px;box-sizing:border-box;color:#cbd5e1;text-align:center;font:13px Arial,sans-serif;";
+      fallback.innerHTML = `<div style="max-width:520px;padding:20px;border:1px solid #664b35;border-radius:12px;background:rgba(18,25,37,.88)"><strong style="color:#e0b054">3D-рендерер временно недоступен</strong><p style="color:#9ba4b5">Проверьте поддержку WebGL в браузере и обновите страницу.</p><small style="color:#64748b">${error instanceof Error ? error.message : "WebGL initialization failed"}</small></div>`;
+      root.replaceChildren(fallback);
+      return () => root.replaceChildren();
+    }
     const getSize = () => ({ width: Math.max(root.clientWidth, 1), height: Math.max(root.clientHeight, 1) });
     const initialSize = getSize();
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setSize(initialSize.width, initialSize.height); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15; renderer.outputColorSpace = THREE.SRGBColorSpace;
