@@ -11,6 +11,23 @@ read-only reference data and is never modified by this project.
 - snapshot validation and importer dry-run are available without a database;
 - Family services are deliberately separate from the root Erman AI Compose
   project.
+- protected media routes now require a signed Family session token and an
+  active `family_memberships` row; private storage delivery is still pending.
+
+## Family Atlas roadmap status
+
+- [ ] SSO handoff through `erman.ai` (token contract is prepared; issuer flow pending)
+- [x] `family_memberships` middleware for protected routes
+- [ ] Authorized Family media delivery
+- [ ] Signed URLs/private media storage
+- [~] Migrations/timeline API (read-only public endpoints are available; full API remains)
+- [ ] Real Three.js scene from legacy `FAMILY/app.js`
+- [ ] Real 2D tree and globe
+- [~] Frontend shell connected to people API; remaining API-backed views remain
+- [ ] English/Russian i18n
+- [x] Nginx route for `family.erman.ai`
+- [ ] Admin/editor interface
+- [~] Authorization integration tests (unit token tests added; DB integration tests remain)
 
 ## Import workflow
 

@@ -12,11 +12,28 @@ import (
 	"time"
 
 	"github.com/go-chi/chi/v5"
+	"github.com/golang-jwt/jwt/v5"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-type app struct{ db *pgxpool.Pool }
+type app struct {
+	db            *pgxpool.Pool
+	sessionSecret []byte
+}
+
+type familyIdentity struct {
+	UserID       string
+	MembershipID string
+	Role         string
+}
+
+type familyClaims struct {
+	Email string `json:"email,omitempty"`
+	jwt.RegisteredClaims
+}
+
+type identityContextKey struct{}
 
 type person struct {
 	ID         string          `json:"id"`
@@ -93,7 +110,7 @@ func main() {
 		defer db.Close()
 	}
 
-	service := &app{db: db}
+	service := &app{db: db, sessionSecret: []byte(strings.TrimSpace(os.Getenv("FAMILY_SESSION_SECRET")))}
 	r := chi.NewRouter()
 	r.Get("/health", service.health)
 	r.Route("/api/v1/family", func(r chi.Router) {
@@ -103,7 +120,7 @@ func main() {
 		r.Get("/facts", service.facts)
 		r.Get("/migrations", service.migrations)
 		r.Get("/timeline", service.timeline)
-		r.Get("/media/{id}", service.protectedMedia)
+		r.With(service.requireMembership).Get("/media/{id}", service.protectedMedia)
 	})
 
 	port := os.Getenv("PORT")
@@ -267,11 +284,78 @@ func scanPeople(rows pgx.Rows) ([]person, error) {
 }
 
 func (a *app) protectedMedia(w http.ResponseWriter, r *http.Request) {
-	if strings.TrimSpace(r.Header.Get("Authorization")) == "" {
+	identity, ok := identityFromContext(r.Context())
+	if !ok {
 		writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "authentication_required"})
 		return
 	}
-	writeJSON(w, http.StatusForbidden, map[string]string{"error": "membership_check_not_configured", "id": chi.URLParam(r, "id")})
+	writeJSON(w, http.StatusNotImplemented, map[string]string{"error": "private_media_storage_not_configured", "id": chi.URLParam(r, "id"), "membershipId": identity.MembershipID})
+}
+
+func (a *app) requireMembership(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if len(a.sessionSecret) == 0 {
+			writeJSON(w, http.StatusServiceUnavailable, map[string]string{"error": "family_session_not_configured"})
+			return
+		}
+		token := bearerToken(r.Header.Get("Authorization"))
+		if token == "" {
+			writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "authentication_required"})
+			return
+		}
+		claims, err := parseFamilyToken(token, a.sessionSecret)
+		if err != nil {
+			writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "invalid_family_session"})
+			return
+		}
+		if a.db == nil {
+			writeJSON(w, http.StatusServiceUnavailable, map[string]string{"error": "database_not_configured"})
+			return
+		}
+		var identity familyIdentity
+		err = a.db.QueryRow(r.Context(), `SELECT id::text, role::text FROM family_memberships WHERE erman_user_id=$1 AND status='active'`, claims.Subject).Scan(&identity.MembershipID, &identity.Role)
+		if errors.Is(err, pgx.ErrNoRows) {
+			writeJSON(w, http.StatusForbidden, map[string]string{"error": "active_family_membership_required"})
+			return
+		}
+		if err != nil {
+			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "membership_query_failed"})
+			return
+		}
+		identity.UserID = claims.Subject
+		ctx := context.WithValue(r.Context(), identityContextKey{}, identity)
+		next.ServeHTTP(w, r.WithContext(ctx))
+	})
+}
+
+func parseFamilyToken(raw string, secret []byte) (*familyClaims, error) {
+	claims := &familyClaims{}
+	token, err := jwt.ParseWithClaims(raw, claims, func(token *jwt.Token) (any, error) {
+		if token.Method != jwt.SigningMethodHS256 {
+			return nil, errors.New("unexpected signing method")
+		}
+		return secret, nil
+	}, jwt.WithAudience("family"), jwt.WithIssuer("erman.ai"))
+	if err != nil || !token.Valid || claims.Subject == "" {
+		if err == nil {
+			err = errors.New("invalid family token")
+		}
+		return nil, err
+	}
+	return claims, nil
+}
+
+func bearerToken(header string) string {
+	parts := strings.Fields(header)
+	if len(parts) != 2 || !strings.EqualFold(parts[0], "Bearer") {
+		return ""
+	}
+	return parts[1]
+}
+
+func identityFromContext(ctx context.Context) (familyIdentity, bool) {
+	identity, ok := ctx.Value(identityContextKey{}).(familyIdentity)
+	return identity, ok
 }
 
 func (a *app) migrations(w http.ResponseWriter, r *http.Request) {

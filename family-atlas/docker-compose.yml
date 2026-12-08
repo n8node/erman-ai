@@ -59,6 +59,7 @@ services:
     environment:
       PORT: "8080"
       FAMILY_DATABASE_URL: postgres://${FAMILY_POSTGRES_USER:-family_atlas}:${FAMILY_POSTGRES_PASSWORD:-change_me_family_atlas}@family-postgres:5432/${FAMILY_POSTGRES_DB:-family_atlas}?sslmode=disable
+      FAMILY_SESSION_SECRET: ${FAMILY_SESSION_SECRET:?FAMILY_SESSION_SECRET must be set}
     depends_on:
       family-postgres:
         condition: service_healthy
