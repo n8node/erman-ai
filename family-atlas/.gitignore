@@ -1,0 +1,20 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Frontend build/dependencies
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/tsconfig.tsbuildinfo
+
+# Local Go build output
+backend/*.exe
+backend/family-backend
+backend/family-importer
+backend/tmp/
+
+# Local Docker/runtime data
+*.log
+volumes/

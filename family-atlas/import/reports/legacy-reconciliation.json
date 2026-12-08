@@ -1,0 +1,4612 @@
+{
+  "generatedAt": "2026-12-06T20:21:41.356Z",
+  "source": {
+    "root": "FAMILY",
+    "dataFile": "FAMILY/data.js",
+    "chronoFile": "FAMILY/chrono.js",
+    "hashes": {
+      "data": "160c75a512f7ff6d97d0b71e123dd453074ce05e835d1a531b7ce6ecc6ade44b",
+      "chrono": "fc1867199528d2a7cd33aecdf24d82aacbdd2724392188c3d62219528648395e"
+    }
+  },
+  "counts": {
+    "nodes": 114,
+    "uniqueNodeIds": 114,
+    "edges": 198,
+    "scans": 87,
+    "lifeMeta": 57,
+    "cities": 27,
+    "milestones": 12,
+    "migrationTimelines": 85,
+    "migrationStops": 164,
+    "publicScans": 52,
+    "protectedEvidenceScans": 35
+  },
+  "errors": [],
+  "warnings": [],
+  "assets": {
+    "totalFiles": 125,
+    "totalBytes": 48938848,
+    "referencedFiles": [
+      "abram_erman_1930.jpg",
+      "abram_erman_1930_avatar.jpg",
+      "aleksey_dana_marriage_2022.jpg",
+      "aleksey_erman.jpg",
+      "alexander_massell_1942.jpg",
+      "andrew_erman.jpg",
+      "andrew_erman_nolcha_fox.jpg",
+      "antonina_pozdnyakova.jpg",
+      "antonina_pozdnyakova_friends.jpg",
+      "antonina_pozdnyakova_full.jpg",
+      "bakhmut_1906_erman.jpg",
+      "bakhmut_1906_khersonsky.jpg",
+      "bela_erman.jpg",
+      "bela_sergey_erman.jpg",
+      "beniamin_death_2001.jpg",
+      "beniamin_marriage_1929.jpg",
+      "beniamin_young_avatar.jpg",
+      "beniamin_young_coat.jpg",
+      "beniamin_young_leather.jpg",
+      "beniamin_young_rkka.jpg",
+      "berengaria_1926.jpg",
+      "bernard_borenstein.jpg",
+      "bj_erman.jpg",
+      "blanche_and_sarah.jpg",
+      "blanche_erman.jpg",
+      "blanche_grandchildren.jpg",
+      "carmania_1906_samuel.jpg",
+      "caroline_1914_isaac.jpg",
+      "dana_erman.jpg",
+      "evgenia_erman.jpg",
+      "family_hillel_1913.jpg",
+      "family_isaac_1970s.jpg",
+      "georgy_erman.jpg",
+      "grave_celia_erman.jpg",
+      "grave_henry_erman.jpg",
+      "grave_hillel_erman.jpg",
+      "grave_isaac_erman.jpg",
+      "grave_janet_erman.jpg",
+      "grave_joan_applefield.jpg",
+      "grave_joyce_erman.jpg",
+      "grave_lillie_erman.jpg",
+      "grave_luba_erman.jpg",
+      "grave_samuel_erman.jpg",
+      "grave_samuel_family_plot.jpg",
+      "grave_sarah_niedelman.jpg",
+      "grave_sheldon_applefield.jpg",
+      "grave_sophie_erman.jpg",
+      "grave_tamara_erman.jpg",
+      "hillel_death_1934.jpg",
+      "hillel_erman.jpg",
+      "hillel_grave_rachel_1935.jpg",
+      "hillel_rachel_abram_detroit.jpg",
+      "hillel_rachel_usa.jpg",
+      "hillel_rachel_usa_oborot.jpg",
+      "hillel_rachel_usa_street.jpg",
+      "iosif_erman.jpg",
+      "irina_erman.jpg",
+      "isaac_beniamin_airmail.jpg",
+      "isaac_erman_1970s.jpg",
+      "isaac_erman_home.jpg",
+      "isaac_erman_portrait_bw.jpg",
+      "isaac_luba_hug.jpg",
+      "isaac_luba_robert_family.jpg",
+      "jane_borenstein.jpg",
+      "jonathan_borenstein.jpg",
+      "josh_erman.jpg",
+      "josh_erman_adult.jpg",
+      "larry_lester.jpg",
+      "laura_and_stephanie.jpg",
+      "laura_larry_matt_grad.jpg",
+      "laura_lester.jpg",
+      "laura_lester_portrait.jpg",
+      "laura_stephanie_cinema.jpg",
+      "lawrence_lester_portrait.jpg",
+      "leon_hirsch.jpg",
+      "leon_hirsch_ars_back.jpg",
+      "leon_hirsch_ars_front.jpg",
+      "leonid_erman.jpg",
+      "leonid_erman_full.jpg",
+      "lev_erman.jpg",
+      "lev_erman_full.jpg",
+      "luba_barskaya.jpg",
+      "luba_blanche_girls.jpg",
+      "mark_erman.jpg",
+      "matthew_lester.jpg",
+      "matthew_lester_portrait.jpg",
+      "nahum_massell_1905.jpg",
+      "pennsylvania_1906.jpg",
+      "probate_will_1934.jpg",
+      "rachel_erman.jpg",
+      "robert_erman.jpg",
+      "roza_medvedovskaya.jpg",
+      "roza_medvedovskaya_1899.jpg",
+      "samuel_erman.jpg",
+      "samuel_erman_full.jpg",
+      "samuel_nat_1906_1911.jpg",
+      "sara_erman.jpg",
+      "sarah_and_family.jpg",
+      "sarah_josh_nolcha_andrew.jpg",
+      "sarra_erman.jpg",
+      "scott_lester.jpg",
+      "scott_lester_portrait.jpg",
+      "scott_lester_wedding.jpg",
+      "sergey_erman.jpg",
+      "sima_erman.jpg",
+      "solomon_erman.jpg",
+      "sophie_erman.jpg",
+      "sophie_erman_full.jpg",
+      "stephanie_lester.jpg",
+      "toren_birth_1932.jpg",
+      "toren_child_1934.jpg",
+      "toren_child_1934_cap.jpg",
+      "toren_erman.jpg",
+      "toren_evgenia_1981_kolchugino.jpg",
+      "toren_lyudmila_grave.jpg",
+      "toren_yulia_evgenia_1981.jpg",
+      "veendam_1928_abram.jpg",
+      "vostryakovo_erman.jpg",
+      "yulia_smirnova.jpg",
+      "yury_erman.jpg",
+      "yury_erman_office.jpg"
+    ],
+    "unreferencedFiles": [
+      "abram_erman.jpg",
+      "beniamin_erman.jpg",
+      "earth_dark.png",
+      "isaac_erman.jpg"
+    ],
+    "files": [
+      {
+        "path": "abram_erman_1930_avatar.jpg",
+        "bytes": 75268,
+        "sha256": "29ddaf4a6562d7d6c44a05ec2405bc615aaf89333d62f6a99142f1ba976d3a3f",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/abram_erman_1930_avatar.jpg",
+            "legacyAssetPath": "abram_erman_1930_avatar.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "abram_erman"
+          }
+        ]
+      },
+      {
+        "path": "abram_erman_1930.jpg",
+        "bytes": 400379,
+        "sha256": "8a915d899d307169552e5435e6de3778efee393b30f2a0aca2eb4e87c3d16e07",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/abram_erman_1930.jpg",
+            "legacyAssetPath": "abram_erman_1930.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "sima_erman",
+            "scanId": "abram_erman_1930",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/abram_erman_1930.jpg",
+            "legacyAssetPath": "abram_erman_1930.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "abram_erman",
+            "scanId": "abram_erman_1930",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/abram_erman_1930.jpg",
+            "legacyAssetPath": "abram_erman_1930.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "abram_erman_1930",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "abram_erman.jpg",
+        "bytes": 31294,
+        "sha256": "6e750b25a5f096d83d1f1fba319fe85fb8fa5bb13373f9e5f28458aa5c2c8fb3"
+      },
+      {
+        "path": "aleksey_dana_marriage_2022.jpg",
+        "bytes": 560281,
+        "sha256": "59b6cb97d59660cb4db10ed312a7f7d74baf91059139a7a1fdd4840c61f82f21",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/aleksey_dana_marriage_2022.jpg",
+            "legacyAssetPath": "aleksey_dana_marriage_2022.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "aleksey_erman",
+            "scanId": "aleksey_dana_marriage_2022",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/aleksey_dana_marriage_2022.jpg",
+            "legacyAssetPath": "aleksey_dana_marriage_2022.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "dana_erman",
+            "scanId": "aleksey_dana_marriage_2022",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/aleksey_dana_marriage_2022.jpg",
+            "legacyAssetPath": "aleksey_dana_marriage_2022.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "aleksey_dana_marriage_2022",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "aleksey_erman.jpg",
+        "bytes": 19434,
+        "sha256": "6c0a5ee18789ab01fbcd4572342476900f615fd14d85626c2902499ed283ad7f",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/aleksey_erman.jpg",
+            "legacyAssetPath": "aleksey_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "aleksey_erman"
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/aleksey_erman.jpg",
+            "legacyAssetPath": "aleksey_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "aleksey_erman",
+            "scanId": "aleksey_erman_photo",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/aleksey_erman.jpg",
+            "legacyAssetPath": "aleksey_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "aleksey_erman_photo",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "alexander_massell_1942.jpg",
+        "bytes": 99895,
+        "sha256": "fce2bfa7128c754deed3a557231f19033b4e7ce30388f581807831d59e37a30b",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/alexander_massell_1942.jpg",
+            "legacyAssetPath": "alexander_massell_1942.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "alexander_massell",
+            "scanId": "alexander_1942",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/alexander_massell_1942.jpg",
+            "legacyAssetPath": "alexander_massell_1942.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "alexander_1942",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "andrew_erman_nolcha_fox.jpg",
+        "bytes": 103430,
+        "sha256": "50432d458091185830427ab440d222305115b8404bd7d0b45e01ec3112b8852b",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/andrew_erman_nolcha_fox.jpg",
+            "legacyAssetPath": "andrew_erman_nolcha_fox.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "bj_erman",
+            "scanId": "andrew_erman_nolcha_fox",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/andrew_erman_nolcha_fox.jpg",
+            "legacyAssetPath": "andrew_erman_nolcha_fox.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "andrew_erman",
+            "scanId": "andrew_erman_nolcha_fox",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/andrew_erman_nolcha_fox.jpg",
+            "legacyAssetPath": "andrew_erman_nolcha_fox.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "andrew_erman_nolcha_fox",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "andrew_erman.jpg",
+        "bytes": 30779,
+        "sha256": "0b8b2415a270ef4c21301dcd70dd14247a410a4c02f2d6f1801a6dc22a29263b",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/andrew_erman.jpg",
+            "legacyAssetPath": "andrew_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "andrew_erman"
+          }
+        ]
+      },
+      {
+        "path": "antonina_pozdnyakova_friends.jpg",
+        "bytes": 225518,
+        "sha256": "b2cb0824ded27e76181ea44b21d709e4475433428bd4d53b8becd4e12024df0f",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/antonina_pozdnyakova_friends.jpg",
+            "legacyAssetPath": "antonina_pozdnyakova_friends.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "antonina_pozdnyakova",
+            "scanId": "antonina_pozdnyakova_friends",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/antonina_pozdnyakova_friends.jpg",
+            "legacyAssetPath": "antonina_pozdnyakova_friends.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "antonina_pozdnyakova_friends",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "antonina_pozdnyakova_full.jpg",
+        "bytes": 200164,
+        "sha256": "2796c47e28d1d9373c2f5327ce81b9b6cf967edc6f1f4cf484ce371cf5d92a5b",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/antonina_pozdnyakova_full.jpg",
+            "legacyAssetPath": "antonina_pozdnyakova_full.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "antonina_pozdnyakova",
+            "scanId": "antonina_pozdnyakova_portrait",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/antonina_pozdnyakova_full.jpg",
+            "legacyAssetPath": "antonina_pozdnyakova_full.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "antonina_pozdnyakova_portrait",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "antonina_pozdnyakova.jpg",
+        "bytes": 38144,
+        "sha256": "f619f377eb8545ce22863b2c8cbf2850d1fa59513d94fa13e9e5254e9c155397",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/antonina_pozdnyakova.jpg",
+            "legacyAssetPath": "antonina_pozdnyakova.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "antonina_pozdnyakova"
+          }
+        ]
+      },
+      {
+        "path": "bakhmut_1906_erman.jpg",
+        "bytes": 89144,
+        "sha256": "d19338ddcf50a0b4caf875dffe1c21b1245d0b95e87e410f6c6967a7ec4c89ba",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/bakhmut_1906_erman.jpg",
+            "legacyAssetPath": "bakhmut_1906_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "leon_hirsch",
+            "scanId": "bakhmut_erman",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/bakhmut_1906_erman.jpg",
+            "legacyAssetPath": "bakhmut_1906_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "hillel",
+            "scanId": "bakhmut_erman",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/bakhmut_1906_erman.jpg",
+            "legacyAssetPath": "bakhmut_1906_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "bakhmut_erman",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "bakhmut_1906_khersonsky.jpg",
+        "bytes": 157751,
+        "sha256": "ec105206274049d41c72f709dd5c62eaeb97e579a8494369022db8557a217947",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/bakhmut_1906_khersonsky.jpg",
+            "legacyAssetPath": "bakhmut_1906_khersonsky.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "isaac_khersonsky",
+            "scanId": "bakhmut_khersonsky",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/bakhmut_1906_khersonsky.jpg",
+            "legacyAssetPath": "bakhmut_1906_khersonsky.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "grigory_khersonsky",
+            "scanId": "bakhmut_khersonsky",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/bakhmut_1906_khersonsky.jpg",
+            "legacyAssetPath": "bakhmut_1906_khersonsky.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "bakhmut_khersonsky",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "bela_erman.jpg",
+        "bytes": 27050,
+        "sha256": "7139de374574dbe68f71a2144ea4e0aee78ed62728ec33ef6b68e6eda80009b4",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/bela_erman.jpg",
+            "legacyAssetPath": "bela_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "bela_erman"
+          }
+        ]
+      },
+      {
+        "path": "bela_sergey_erman.jpg",
+        "bytes": 484582,
+        "sha256": "25d056baa85dfe369db73483812212c03f4c032dd574523571aa059a701bc576",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/bela_sergey_erman.jpg",
+            "legacyAssetPath": "bela_sergey_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "bela_erman",
+            "scanId": "bela_sergey_erman",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/bela_sergey_erman.jpg",
+            "legacyAssetPath": "bela_sergey_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "sergey_erman",
+            "scanId": "bela_sergey_erman",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/bela_sergey_erman.jpg",
+            "legacyAssetPath": "bela_sergey_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "bela_sergey_erman",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "beniamin_death_2001.jpg",
+        "bytes": 213423,
+        "sha256": "16699af2a3eff5738e391f6eb7323bc03843d2fe77c3089383b541044e44cee9",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/beniamin_death_2001.jpg",
+            "legacyAssetPath": "beniamin_death_2001.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "beniamin_erman",
+            "scanId": "beniamin_death_2001",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/beniamin_death_2001.jpg",
+            "legacyAssetPath": "beniamin_death_2001.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "beniamin_death_2001",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "beniamin_erman.jpg",
+        "bytes": 30902,
+        "sha256": "b5cc2c671a5845fd1dfad73e4f29984a7e30b4ce4e4be89ea98409b16f19ed01"
+      },
+      {
+        "path": "beniamin_marriage_1929.jpg",
+        "bytes": 217218,
+        "sha256": "0b521065d21dad434756be77a89e5fc73dbbf4abeb337f392b37b15434b0fc40",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/beniamin_marriage_1929.jpg",
+            "legacyAssetPath": "beniamin_marriage_1929.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "beniamin_erman",
+            "scanId": "beniamin_marriage_1929",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/beniamin_marriage_1929.jpg",
+            "legacyAssetPath": "beniamin_marriage_1929.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "antonina_pozdnyakova",
+            "scanId": "beniamin_marriage_1929",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/beniamin_marriage_1929.jpg",
+            "legacyAssetPath": "beniamin_marriage_1929.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "beniamin_marriage_1929",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "beniamin_young_avatar.jpg",
+        "bytes": 48566,
+        "sha256": "419f4e7baccedd037afc74d8911730c4a412d8c80e3d5afb254eca01b5f6aee6",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/beniamin_young_avatar.jpg",
+            "legacyAssetPath": "beniamin_young_avatar.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "beniamin_erman"
+          }
+        ]
+      },
+      {
+        "path": "beniamin_young_coat.jpg",
+        "bytes": 128440,
+        "sha256": "6ece82128398e9e3db870dda7bbb47bc7ce47070a19fbb4e3e1e88c67f3ea646",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/beniamin_young_coat.jpg",
+            "legacyAssetPath": "beniamin_young_coat.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "beniamin_erman",
+            "scanId": "beniamin_young_coat",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/beniamin_young_coat.jpg",
+            "legacyAssetPath": "beniamin_young_coat.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "beniamin_young_coat",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "beniamin_young_leather.jpg",
+        "bytes": 151386,
+        "sha256": "a5a622f4162a4a80d11627f4d315295d9d0db83de65c7774a816a805db79eeb4",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/beniamin_young_leather.jpg",
+            "legacyAssetPath": "beniamin_young_leather.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "beniamin_erman",
+            "scanId": "beniamin_young_leather",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/beniamin_young_leather.jpg",
+            "legacyAssetPath": "beniamin_young_leather.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "beniamin_young_leather",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "beniamin_young_rkka.jpg",
+        "bytes": 216742,
+        "sha256": "005e489b6ba91c09c7f3c33a74a03b921a076a46e6b5ca5b21fa5193ffc95353",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/beniamin_young_rkka.jpg",
+            "legacyAssetPath": "beniamin_young_rkka.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "beniamin_erman",
+            "scanId": "beniamin_young_rkka",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/beniamin_young_rkka.jpg",
+            "legacyAssetPath": "beniamin_young_rkka.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "beniamin_young_rkka",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "berengaria_1926.jpg",
+        "bytes": 376337,
+        "sha256": "ef94d800139618ba5e449978cb42d6c6420e01e22569e22e9cf1606e2e4ea889",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/berengaria_1926.jpg",
+            "legacyAssetPath": "berengaria_1926.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "hillel",
+            "scanId": "berengaria_1926",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/berengaria_1926.jpg",
+            "legacyAssetPath": "berengaria_1926.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "rachel",
+            "scanId": "berengaria_1926",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/berengaria_1926.jpg",
+            "legacyAssetPath": "berengaria_1926.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "berengaria_1926",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "bernard_borenstein.jpg",
+        "bytes": 52398,
+        "sha256": "e331f14112e14b73594fc6f45f745ca8812ed9d576ce63d83fc7cd3e3ea06af7",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/bernard_borenstein.jpg",
+            "legacyAssetPath": "bernard_borenstein.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "bernard_borenstein"
+          }
+        ]
+      },
+      {
+        "path": "bj_erman.jpg",
+        "bytes": 56346,
+        "sha256": "f8b473623b46b1f080ae870f136cef188a2fff7c742e9760da5eaf9eca6d2b77",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/bj_erman.jpg",
+            "legacyAssetPath": "bj_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "bj_erman"
+          }
+        ]
+      },
+      {
+        "path": "blanche_and_sarah.jpg",
+        "bytes": 33536,
+        "sha256": "69dc77555b4651f2550745ccc93cd9ea4dd358247d005629fe802822699b8de3",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/blanche_and_sarah.jpg",
+            "legacyAssetPath": "blanche_and_sarah.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "blanche_erman",
+            "scanId": "blanche_and_sarah",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/blanche_and_sarah.jpg",
+            "legacyAssetPath": "blanche_and_sarah.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "sara_erman",
+            "scanId": "blanche_and_sarah",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/blanche_and_sarah.jpg",
+            "legacyAssetPath": "blanche_and_sarah.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "blanche_and_sarah",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "blanche_erman.jpg",
+        "bytes": 41595,
+        "sha256": "678e4f4fa07e6039b162732945c5375530f142806980b0aadb23a41925cb6ad4",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/blanche_erman.jpg",
+            "legacyAssetPath": "blanche_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "blanche_erman"
+          }
+        ]
+      },
+      {
+        "path": "blanche_grandchildren.jpg",
+        "bytes": 70632,
+        "sha256": "68ec66d562b76ed34abec2c334954fb115dba5bf3b423e50836d4763ad2ef3ab",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/blanche_grandchildren.jpg",
+            "legacyAssetPath": "blanche_grandchildren.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "blanche_erman",
+            "scanId": "blanche_grandchildren",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/blanche_grandchildren.jpg",
+            "legacyAssetPath": "blanche_grandchildren.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "matthew_lester",
+            "scanId": "blanche_grandchildren",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/blanche_grandchildren.jpg",
+            "legacyAssetPath": "blanche_grandchildren.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "scott_lester",
+            "scanId": "blanche_grandchildren",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/blanche_grandchildren.jpg",
+            "legacyAssetPath": "blanche_grandchildren.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "stephanie_lester",
+            "scanId": "blanche_grandchildren",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/blanche_grandchildren.jpg",
+            "legacyAssetPath": "blanche_grandchildren.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "blanche_grandchildren",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "carmania_1906_samuel.jpg",
+        "bytes": 277581,
+        "sha256": "a20c270949680b191f488f059cd6fd44c56c4ee231c715dcc1767fce1e7eec49",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/carmania_1906_samuel.jpg",
+            "legacyAssetPath": "carmania_1906_samuel.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "mother_erman",
+            "scanId": "carmania_1906",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/carmania_1906_samuel.jpg",
+            "legacyAssetPath": "carmania_1906_samuel.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "samuel_erman",
+            "scanId": "carmania_1906",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/carmania_1906_samuel.jpg",
+            "legacyAssetPath": "carmania_1906_samuel.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "sophie_erman",
+            "scanId": "carmania_1906",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/carmania_1906_samuel.jpg",
+            "legacyAssetPath": "carmania_1906_samuel.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "nahum_massell",
+            "scanId": "carmania_1906",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/carmania_1906_samuel.jpg",
+            "legacyAssetPath": "carmania_1906_samuel.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "carmania_1906",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "caroline_1914_isaac.jpg",
+        "bytes": 357751,
+        "sha256": "2f9c6e230734bb083d494b6cf85c6b2fc815d4d200e0753fe5290942df92cdbb",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/caroline_1914_isaac.jpg",
+            "legacyAssetPath": "caroline_1914_isaac.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "isaac_erman",
+            "scanId": "caroline_1914",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/caroline_1914_isaac.jpg",
+            "legacyAssetPath": "caroline_1914_isaac.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "caroline_1914",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "dana_erman.jpg",
+        "bytes": 135969,
+        "sha256": "f36c690d0e57092441cfa1d6644855c9ad376cce12cc0195964a065b07d23ee3",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/dana_erman.jpg",
+            "legacyAssetPath": "dana_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "dana_erman"
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/dana_erman.jpg",
+            "legacyAssetPath": "dana_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "dana_erman",
+            "scanId": "dana_erman_photo",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/dana_erman.jpg",
+            "legacyAssetPath": "dana_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "dana_erman_photo",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "earth_dark.png",
+        "bytes": 110198,
+        "sha256": "918c7ecc088099ee8a4423b3543b37ba0d8056a8e7a2f68af141e9e111201e25"
+      },
+      {
+        "path": "evgenia_erman.jpg",
+        "bytes": 47833,
+        "sha256": "35fc7bf9c19f92d14d8c6334c6277c825b5cd9d70b357253b674ab7703e2b44d",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/evgenia_erman.jpg",
+            "legacyAssetPath": "evgenia_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "evgenia_erman"
+          }
+        ]
+      },
+      {
+        "path": "family_hillel_1913.jpg",
+        "bytes": 455696,
+        "sha256": "8a5e20b02d14b913527c29a814d367b2b4b242254392aafb903bbf44dda8d686",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/family_hillel_1913.jpg",
+            "legacyAssetPath": "family_hillel_1913.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "hillel",
+            "scanId": "family_hillel_1913",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/family_hillel_1913.jpg",
+            "legacyAssetPath": "family_hillel_1913.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "rachel",
+            "scanId": "family_hillel_1913",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/family_hillel_1913.jpg",
+            "legacyAssetPath": "family_hillel_1913.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "isaac_erman",
+            "scanId": "family_hillel_1913",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/family_hillel_1913.jpg",
+            "legacyAssetPath": "family_hillel_1913.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "iosif_erman",
+            "scanId": "family_hillel_1913",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/family_hillel_1913.jpg",
+            "legacyAssetPath": "family_hillel_1913.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "bela_erman",
+            "scanId": "family_hillel_1913",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/family_hillel_1913.jpg",
+            "legacyAssetPath": "family_hillel_1913.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "sima_erman",
+            "scanId": "family_hillel_1913",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/family_hillel_1913.jpg",
+            "legacyAssetPath": "family_hillel_1913.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "sarra_erman",
+            "scanId": "family_hillel_1913",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/family_hillel_1913.jpg",
+            "legacyAssetPath": "family_hillel_1913.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "solomon_erman",
+            "scanId": "family_hillel_1913",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/family_hillel_1913.jpg",
+            "legacyAssetPath": "family_hillel_1913.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "beniamin_erman",
+            "scanId": "family_hillel_1913",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/family_hillel_1913.jpg",
+            "legacyAssetPath": "family_hillel_1913.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "abram_erman",
+            "scanId": "family_hillel_1913",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/family_hillel_1913.jpg",
+            "legacyAssetPath": "family_hillel_1913.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "family_hillel_1913",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "family_isaac_1970s.jpg",
+        "bytes": 277824,
+        "sha256": "91cbefb4d3344849e056245bbb89b5892266bc9297e22b5cc6b3e8fc2a6ec9e4",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/family_isaac_1970s.jpg",
+            "legacyAssetPath": "family_isaac_1970s.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "isaac_erman",
+            "scanId": "family_isaac_1970s",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/family_isaac_1970s.jpg",
+            "legacyAssetPath": "family_isaac_1970s.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "luba_barskaya",
+            "scanId": "family_isaac_1970s",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/family_isaac_1970s.jpg",
+            "legacyAssetPath": "family_isaac_1970s.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "blanche_erman",
+            "scanId": "family_isaac_1970s",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/family_isaac_1970s.jpg",
+            "legacyAssetPath": "family_isaac_1970s.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "bernard_borenstein",
+            "scanId": "family_isaac_1970s",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/family_isaac_1970s.jpg",
+            "legacyAssetPath": "family_isaac_1970s.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "robert_erman",
+            "scanId": "family_isaac_1970s",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/family_isaac_1970s.jpg",
+            "legacyAssetPath": "family_isaac_1970s.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "sara_erman",
+            "scanId": "family_isaac_1970s",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/family_isaac_1970s.jpg",
+            "legacyAssetPath": "family_isaac_1970s.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "family_isaac_1970s",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "georgy_erman.jpg",
+        "bytes": 19657,
+        "sha256": "6005bce0d980aaf40466f5114b3f9a617176e2b4628579e1f98a55d170ec2d3b",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/georgy_erman.jpg",
+            "legacyAssetPath": "georgy_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "georgy_erman"
+          }
+        ]
+      },
+      {
+        "path": "grave_celia_erman.jpg",
+        "bytes": 733625,
+        "sha256": "4e3c99dc11e9599aca3e1a24f0ec1acbf31719464dcb5464d50bfd858218ef8e",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_celia_erman.jpg",
+            "legacyAssetPath": "grave_celia_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "celia_erman",
+            "scanId": "grave_celia_erman",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_celia_erman.jpg",
+            "legacyAssetPath": "grave_celia_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "grave_celia_erman",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "grave_henry_erman.jpg",
+        "bytes": 1474299,
+        "sha256": "8b80c315e85d72b683f1bc65d7e0f2bdf6822ec2b793dad5130058ffea147182",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_henry_erman.jpg",
+            "legacyAssetPath": "grave_henry_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "henry_erman",
+            "scanId": "grave_henry_erman",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_henry_erman.jpg",
+            "legacyAssetPath": "grave_henry_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "grave_henry_erman",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "grave_hillel_erman.jpg",
+        "bytes": 1025606,
+        "sha256": "9f25b622f34bf01a2fa014348a1b7cb0781660dc00a0b3c84cd0809632123ee6",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_hillel_erman.jpg",
+            "legacyAssetPath": "grave_hillel_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "leon_hirsch",
+            "scanId": "grave_hillel_erman",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_hillel_erman.jpg",
+            "legacyAssetPath": "grave_hillel_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "hillel",
+            "scanId": "grave_hillel_erman",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_hillel_erman.jpg",
+            "legacyAssetPath": "grave_hillel_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "grave_hillel_erman",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "grave_isaac_erman.jpg",
+        "bytes": 3210007,
+        "sha256": "cf3ec277afc40d97d16bd6616edde1615edf66500b2519c2ba21a78ea975bd97",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_isaac_erman.jpg",
+            "legacyAssetPath": "grave_isaac_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "isaac_erman",
+            "scanId": "grave_isaac_erman",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_isaac_erman.jpg",
+            "legacyAssetPath": "grave_isaac_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "grave_isaac_erman",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "grave_janet_erman.jpg",
+        "bytes": 2449816,
+        "sha256": "e2e5a0755850df5918e2bc0d604f366b79fa256534549accee9d084a7c77bbf6",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_janet_erman.jpg",
+            "legacyAssetPath": "grave_janet_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "janet_erman",
+            "scanId": "grave_janet_erman",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_janet_erman.jpg",
+            "legacyAssetPath": "grave_janet_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "grave_janet_erman",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "grave_joan_applefield.jpg",
+        "bytes": 602011,
+        "sha256": "b16e9e09b3e2154bb1bbeaaf27f80f9a2ef51a5eafb437b828631ea5a220bd59",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_joan_applefield.jpg",
+            "legacyAssetPath": "grave_joan_applefield.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "joan_applefield",
+            "scanId": "grave_joan_applefield",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_joan_applefield.jpg",
+            "legacyAssetPath": "grave_joan_applefield.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "grave_joan_applefield",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "grave_joyce_erman.jpg",
+        "bytes": 920607,
+        "sha256": "d58a1e395e09b176dd5b66f687219ddae9c6503133123f7f266e77b0142380e0",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_joyce_erman.jpg",
+            "legacyAssetPath": "grave_joyce_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "joyce_erman",
+            "scanId": "grave_joyce_erman",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_joyce_erman.jpg",
+            "legacyAssetPath": "grave_joyce_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "grave_joyce_erman",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "grave_lillie_erman.jpg",
+        "bytes": 1635879,
+        "sha256": "05d94f19b216ee05598ac4ad76204fbfa0731f49b5d19909f4dfaacc1fa98583",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_lillie_erman.jpg",
+            "legacyAssetPath": "grave_lillie_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "lillie_erman",
+            "scanId": "grave_lillie_erman",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_lillie_erman.jpg",
+            "legacyAssetPath": "grave_lillie_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "grave_lillie_erman",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "grave_luba_erman.jpg",
+        "bytes": 3925229,
+        "sha256": "0cd070a40b0e652a755c3e5749792fc6f3a40851c4d6f382da39e79813f4d95d",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_luba_erman.jpg",
+            "legacyAssetPath": "grave_luba_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "luba_barskaya",
+            "scanId": "grave_luba_erman",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_luba_erman.jpg",
+            "legacyAssetPath": "grave_luba_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "grave_luba_erman",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "grave_samuel_erman.jpg",
+        "bytes": 1183179,
+        "sha256": "e2eba7d391287b26901f7148868d86e0240fe79d05bfa27b25b0e6183935bd33",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_samuel_erman.jpg",
+            "legacyAssetPath": "grave_samuel_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "leon_hirsch",
+            "scanId": "grave_samuel_erman",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_samuel_erman.jpg",
+            "legacyAssetPath": "grave_samuel_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "samuel_erman",
+            "scanId": "grave_samuel_erman",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_samuel_erman.jpg",
+            "legacyAssetPath": "grave_samuel_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "grave_samuel_erman",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "grave_samuel_family_plot.jpg",
+        "bytes": 1046033,
+        "sha256": "1f664cec8d6ddba5fd93561158f49fd52b044e3638331cf07f3b80273ac13fc2",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_samuel_family_plot.jpg",
+            "legacyAssetPath": "grave_samuel_family_plot.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "samuel_erman",
+            "scanId": "grave_samuel_family_plot",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_samuel_family_plot.jpg",
+            "legacyAssetPath": "grave_samuel_family_plot.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "sophie_erman",
+            "scanId": "grave_samuel_family_plot",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_samuel_family_plot.jpg",
+            "legacyAssetPath": "grave_samuel_family_plot.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "henry_erman",
+            "scanId": "grave_samuel_family_plot",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_samuel_family_plot.jpg",
+            "legacyAssetPath": "grave_samuel_family_plot.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "sarah_niedelman",
+            "scanId": "grave_samuel_family_plot",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_samuel_family_plot.jpg",
+            "legacyAssetPath": "grave_samuel_family_plot.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "celia_erman",
+            "scanId": "grave_samuel_family_plot",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_samuel_family_plot.jpg",
+            "legacyAssetPath": "grave_samuel_family_plot.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "lillie_erman",
+            "scanId": "grave_samuel_family_plot",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_samuel_family_plot.jpg",
+            "legacyAssetPath": "grave_samuel_family_plot.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "grave_samuel_family_plot",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "grave_sarah_niedelman.jpg",
+        "bytes": 1022158,
+        "sha256": "6d1d6605c854d3c482610057b8fc719e8c04611d47e5256b77784621cfe271e3",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_sarah_niedelman.jpg",
+            "legacyAssetPath": "grave_sarah_niedelman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "sarah_niedelman",
+            "scanId": "grave_sarah_niedelman",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_sarah_niedelman.jpg",
+            "legacyAssetPath": "grave_sarah_niedelman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "grave_sarah_niedelman",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "grave_sheldon_applefield.jpg",
+        "bytes": 1020736,
+        "sha256": "486638441f90415c7bb991d7b2a93ce785711b77dc7f145c4f890cead3f48883",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_sheldon_applefield.jpg",
+            "legacyAssetPath": "grave_sheldon_applefield.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "sheldon_applefield",
+            "scanId": "grave_sheldon_applefield",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_sheldon_applefield.jpg",
+            "legacyAssetPath": "grave_sheldon_applefield.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "grave_sheldon_applefield",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "grave_sophie_erman.jpg",
+        "bytes": 1046033,
+        "sha256": "1f664cec8d6ddba5fd93561158f49fd52b044e3638331cf07f3b80273ac13fc2",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_sophie_erman.jpg",
+            "legacyAssetPath": "grave_sophie_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "sophie_erman",
+            "scanId": "grave_sophie_erman",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_sophie_erman.jpg",
+            "legacyAssetPath": "grave_sophie_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "grave_sophie_erman",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "grave_tamara_erman.jpg",
+        "bytes": 1651123,
+        "sha256": "fa12e6832b613f53496008a6192892137fca2ec18cbe4d4ede9b8ae1c47749c8",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_tamara_erman.jpg",
+            "legacyAssetPath": "grave_tamara_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "tamara_erman",
+            "scanId": "grave_tamara_erman",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/grave_tamara_erman.jpg",
+            "legacyAssetPath": "grave_tamara_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "grave_tamara_erman",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "hillel_death_1934.jpg",
+        "bytes": 326744,
+        "sha256": "8b5d5cf9d3843d0bc4da64a2041a12b76ed2bc789a722d7f76c111954d5d1852",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/hillel_death_1934.jpg",
+            "legacyAssetPath": "hillel_death_1934.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "leon_hirsch",
+            "scanId": "hillel_death",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/hillel_death_1934.jpg",
+            "legacyAssetPath": "hillel_death_1934.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "hillel",
+            "scanId": "hillel_death",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/hillel_death_1934.jpg",
+            "legacyAssetPath": "hillel_death_1934.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "joseph_m_erman",
+            "scanId": "hillel_death",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/hillel_death_1934.jpg",
+            "legacyAssetPath": "hillel_death_1934.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "hillel_death",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "hillel_erman.jpg",
+        "bytes": 22334,
+        "sha256": "4ad972a3df4fe9caadfc7753d5cad996c5a99b4f2720052266785a2a7a4d1d3b",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/hillel_erman.jpg",
+            "legacyAssetPath": "hillel_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "hillel"
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/hillel_erman.jpg",
+            "legacyAssetPath": "hillel_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "hillel",
+            "scanId": "portrait_hillel",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/hillel_erman.jpg",
+            "legacyAssetPath": "hillel_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "portrait_hillel",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "hillel_grave_rachel_1935.jpg",
+        "bytes": 355700,
+        "sha256": "01f5bc4d2e4948a0f91f2dc4a1cd3a5c19eb474e545140f300cb9e65954e440d",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/hillel_grave_rachel_1935.jpg",
+            "legacyAssetPath": "hillel_grave_rachel_1935.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "hillel",
+            "scanId": "hillel_grave_rachel_1935",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/hillel_grave_rachel_1935.jpg",
+            "legacyAssetPath": "hillel_grave_rachel_1935.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "rachel",
+            "scanId": "hillel_grave_rachel_1935",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/hillel_grave_rachel_1935.jpg",
+            "legacyAssetPath": "hillel_grave_rachel_1935.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "hillel_grave_rachel_1935",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "hillel_rachel_abram_detroit.jpg",
+        "bytes": 230487,
+        "sha256": "c1ce6863a115a3f950b14063e77e68cb72a0fb22626e9ad2fdb80052b59e2408",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/hillel_rachel_abram_detroit.jpg",
+            "legacyAssetPath": "hillel_rachel_abram_detroit.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "hillel",
+            "scanId": "hillel_rachel_abram_detroit",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/hillel_rachel_abram_detroit.jpg",
+            "legacyAssetPath": "hillel_rachel_abram_detroit.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "rachel",
+            "scanId": "hillel_rachel_abram_detroit",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/hillel_rachel_abram_detroit.jpg",
+            "legacyAssetPath": "hillel_rachel_abram_detroit.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "abram_erman",
+            "scanId": "hillel_rachel_abram_detroit",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/hillel_rachel_abram_detroit.jpg",
+            "legacyAssetPath": "hillel_rachel_abram_detroit.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "hillel_rachel_abram_detroit",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "hillel_rachel_usa_oborot.jpg",
+        "bytes": 241326,
+        "sha256": "0c52f1d693259466aab1e8040fa44616a5fd372ebd23e054d60022b1c262cba4",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/hillel_rachel_usa_oborot.jpg",
+            "legacyAssetPath": "hillel_rachel_usa_oborot.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "hillel",
+            "scanId": "hillel_rachel_usa_oborot",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/hillel_rachel_usa_oborot.jpg",
+            "legacyAssetPath": "hillel_rachel_usa_oborot.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "rachel",
+            "scanId": "hillel_rachel_usa_oborot",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/hillel_rachel_usa_oborot.jpg",
+            "legacyAssetPath": "hillel_rachel_usa_oborot.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "hillel_rachel_usa_oborot",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "hillel_rachel_usa_street.jpg",
+        "bytes": 697950,
+        "sha256": "d9ada0ca5817a6b147a23034ddcd5d1a073926d22bee92e85fa2a32f34321cc5",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/hillel_rachel_usa_street.jpg",
+            "legacyAssetPath": "hillel_rachel_usa_street.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "hillel",
+            "scanId": "hillel_rachel_usa_street",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/hillel_rachel_usa_street.jpg",
+            "legacyAssetPath": "hillel_rachel_usa_street.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "rachel",
+            "scanId": "hillel_rachel_usa_street",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/hillel_rachel_usa_street.jpg",
+            "legacyAssetPath": "hillel_rachel_usa_street.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "hillel_rachel_usa_street",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "hillel_rachel_usa.jpg",
+        "bytes": 668759,
+        "sha256": "e30169d0588cf1ae134a2acf9449ac0a5e9d0af9293da28e11888f0e511f65b4",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/hillel_rachel_usa.jpg",
+            "legacyAssetPath": "hillel_rachel_usa.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "hillel",
+            "scanId": "hillel_rachel_usa",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/hillel_rachel_usa.jpg",
+            "legacyAssetPath": "hillel_rachel_usa.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "rachel",
+            "scanId": "hillel_rachel_usa",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/hillel_rachel_usa.jpg",
+            "legacyAssetPath": "hillel_rachel_usa.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "hillel_rachel_usa",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "iosif_erman.jpg",
+        "bytes": 29467,
+        "sha256": "11cf4aa03a47d6f06b50735bb58fa4598c76ad49fd64e46bc650c46a39c7a183",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/iosif_erman.jpg",
+            "legacyAssetPath": "iosif_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "iosif_erman"
+          }
+        ]
+      },
+      {
+        "path": "irina_erman.jpg",
+        "bytes": 63943,
+        "sha256": "2cd3e3bceeafd9f10246d5df6ffb9b8b85b1d4d8fa7f137dbf694494b39bff24",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/irina_erman.jpg",
+            "legacyAssetPath": "irina_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "irina_erman"
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/irina_erman.jpg",
+            "legacyAssetPath": "irina_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "irina_erman",
+            "scanId": "irina_erman_photo",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/irina_erman.jpg",
+            "legacyAssetPath": "irina_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "irina_erman_photo",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "isaac_beniamin_airmail.jpg",
+        "bytes": 107561,
+        "sha256": "ba4eb330772d90b765577d08e8982c0a355c6d3adc890789d5ee57f04d634e47",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/isaac_beniamin_airmail.jpg",
+            "legacyAssetPath": "isaac_beniamin_airmail.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "isaac_erman",
+            "scanId": "isaac_beniamin_airmail",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/isaac_beniamin_airmail.jpg",
+            "legacyAssetPath": "isaac_beniamin_airmail.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "beniamin_erman",
+            "scanId": "isaac_beniamin_airmail",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/isaac_beniamin_airmail.jpg",
+            "legacyAssetPath": "isaac_beniamin_airmail.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "isaac_beniamin_airmail",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "isaac_erman_1970s.jpg",
+        "bytes": 37872,
+        "sha256": "63a44fad06c43fcb3c8d06d152b2147b51a6b007f3f2215f484732e9729b2788",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/isaac_erman_1970s.jpg",
+            "legacyAssetPath": "isaac_erman_1970s.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "isaac_erman"
+          }
+        ]
+      },
+      {
+        "path": "isaac_erman_home.jpg",
+        "bytes": 231858,
+        "sha256": "4932c61b55c6e1fc1512869b51a002a673bcaf605f06d3d03a4ea1c20f92c5d0",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/isaac_erman_home.jpg",
+            "legacyAssetPath": "isaac_erman_home.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "isaac_erman",
+            "scanId": "isaac_erman_home",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/isaac_erman_home.jpg",
+            "legacyAssetPath": "isaac_erman_home.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "isaac_erman_home",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "isaac_erman_portrait_bw.jpg",
+        "bytes": 258378,
+        "sha256": "0675612ec4ec934735154fb8c71b992f66c7050fe36e3e46d778e0df796e0a90",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/isaac_erman_portrait_bw.jpg",
+            "legacyAssetPath": "isaac_erman_portrait_bw.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "isaac_erman",
+            "scanId": "isaac_erman_portrait_bw",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/isaac_erman_portrait_bw.jpg",
+            "legacyAssetPath": "isaac_erman_portrait_bw.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "isaac_erman_portrait_bw",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "isaac_erman.jpg",
+        "bytes": 27680,
+        "sha256": "2c5f92dfc7e073cb809238f95a2bb60699fe010ea5d0ae0a85c16d66ff11a3e8"
+      },
+      {
+        "path": "isaac_luba_hug.jpg",
+        "bytes": 223315,
+        "sha256": "5e0507baf9660acf7dde9ba4ceca915967cdceeaf4d621979d51c66575de6786",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/isaac_luba_hug.jpg",
+            "legacyAssetPath": "isaac_luba_hug.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "isaac_erman",
+            "scanId": "isaac_luba_hug",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/isaac_luba_hug.jpg",
+            "legacyAssetPath": "isaac_luba_hug.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "luba_barskaya",
+            "scanId": "isaac_luba_hug",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/isaac_luba_hug.jpg",
+            "legacyAssetPath": "isaac_luba_hug.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "isaac_luba_hug",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "isaac_luba_robert_family.jpg",
+        "bytes": 234454,
+        "sha256": "3545beb1f8b03e0feaf2d3a3133b6938579a558987f30001c5c22ce5838328dd",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/isaac_luba_robert_family.jpg",
+            "legacyAssetPath": "isaac_luba_robert_family.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "isaac_erman",
+            "scanId": "isaac_luba_robert_family",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/isaac_luba_robert_family.jpg",
+            "legacyAssetPath": "isaac_luba_robert_family.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "luba_barskaya",
+            "scanId": "isaac_luba_robert_family",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/isaac_luba_robert_family.jpg",
+            "legacyAssetPath": "isaac_luba_robert_family.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "robert_erman",
+            "scanId": "isaac_luba_robert_family",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/isaac_luba_robert_family.jpg",
+            "legacyAssetPath": "isaac_luba_robert_family.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "sara_erman",
+            "scanId": "isaac_luba_robert_family",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/isaac_luba_robert_family.jpg",
+            "legacyAssetPath": "isaac_luba_robert_family.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "josh_erman",
+            "scanId": "isaac_luba_robert_family",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/isaac_luba_robert_family.jpg",
+            "legacyAssetPath": "isaac_luba_robert_family.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "isaac_luba_robert_family",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "jane_borenstein.jpg",
+        "bytes": 11307,
+        "sha256": "175b7394277e1c7fee22f5281e1626cd5762f066142609a59313c016706c7c33",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/jane_borenstein.jpg",
+            "legacyAssetPath": "jane_borenstein.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "jane_borenstein"
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/jane_borenstein.jpg",
+            "legacyAssetPath": "jane_borenstein.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "jane_borenstein",
+            "scanId": "jane_borenstein_photo",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/jane_borenstein.jpg",
+            "legacyAssetPath": "jane_borenstein.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "jane_borenstein_photo",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "jonathan_borenstein.jpg",
+        "bytes": 50510,
+        "sha256": "a01858d89214bccfd5addbadafeae1866c8b98e05b4d50a39c42ea1043baaa34",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/jonathan_borenstein.jpg",
+            "legacyAssetPath": "jonathan_borenstein.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "jonathan_borenstein"
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/jonathan_borenstein.jpg",
+            "legacyAssetPath": "jonathan_borenstein.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "jonathan_borenstein",
+            "scanId": "jonathan_borenstein_photo",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/jonathan_borenstein.jpg",
+            "legacyAssetPath": "jonathan_borenstein.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "jonathan_borenstein_photo",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "josh_erman_adult.jpg",
+        "bytes": 16942,
+        "sha256": "3dbaf8e09078ba3837d537eb6df23578f5c64596deed4a8fcdd78c4c0d11aa8f",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/josh_erman_adult.jpg",
+            "legacyAssetPath": "josh_erman_adult.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "josh_erman",
+            "scanId": "josh_erman_adult",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/josh_erman_adult.jpg",
+            "legacyAssetPath": "josh_erman_adult.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "josh_erman_adult",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "josh_erman.jpg",
+        "bytes": 27671,
+        "sha256": "73e0717d2c4d223ab95e5cc1556161d1a65fbe33bd5b9e3e4ec64854714e637e",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/josh_erman.jpg",
+            "legacyAssetPath": "josh_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "josh_erman"
+          }
+        ]
+      },
+      {
+        "path": "larry_lester.jpg",
+        "bytes": 34783,
+        "sha256": "333af7aab670bee65cac519141e4d422fbcbc63104d127956105d4ed69d9b6dd",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/larry_lester.jpg",
+            "legacyAssetPath": "larry_lester.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "larry_lester"
+          }
+        ]
+      },
+      {
+        "path": "laura_and_stephanie.jpg",
+        "bytes": 67700,
+        "sha256": "57f7aa356dde60b7f8ae166737f77cfb3be32d947fb25825b80bf4a05e37f0f1",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/laura_and_stephanie.jpg",
+            "legacyAssetPath": "laura_and_stephanie.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "laura_lester",
+            "scanId": "laura_and_stephanie",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/laura_and_stephanie.jpg",
+            "legacyAssetPath": "laura_and_stephanie.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "stephanie_lester",
+            "scanId": "laura_and_stephanie",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/laura_and_stephanie.jpg",
+            "legacyAssetPath": "laura_and_stephanie.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "laura_and_stephanie",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "laura_larry_matt_grad.jpg",
+        "bytes": 53307,
+        "sha256": "d4a5079434b2722a20186cc736b4416af3c04bf3249f0102f7efc4e4be57f015",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/laura_larry_matt_grad.jpg",
+            "legacyAssetPath": "laura_larry_matt_grad.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "laura_lester",
+            "scanId": "laura_larry_matt_grad",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/laura_larry_matt_grad.jpg",
+            "legacyAssetPath": "laura_larry_matt_grad.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "larry_lester",
+            "scanId": "laura_larry_matt_grad",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/laura_larry_matt_grad.jpg",
+            "legacyAssetPath": "laura_larry_matt_grad.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "matthew_lester",
+            "scanId": "laura_larry_matt_grad",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/laura_larry_matt_grad.jpg",
+            "legacyAssetPath": "laura_larry_matt_grad.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "laura_larry_matt_grad",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "laura_lester_portrait.jpg",
+        "bytes": 30453,
+        "sha256": "8c09da467c12f05046eb4fc8d357796256fd9eb6e5390e7461cbf91db89bd3e7",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/laura_lester_portrait.jpg",
+            "legacyAssetPath": "laura_lester_portrait.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "laura_lester",
+            "scanId": "laura_lester_portrait",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/laura_lester_portrait.jpg",
+            "legacyAssetPath": "laura_lester_portrait.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "laura_lester_portrait",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "laura_lester.jpg",
+        "bytes": 42724,
+        "sha256": "744a2c6f798d20580431609f6aa5ed57cb502f088a00ff26f238cf9ce0a07df3",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/laura_lester.jpg",
+            "legacyAssetPath": "laura_lester.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "laura_lester"
+          }
+        ]
+      },
+      {
+        "path": "laura_stephanie_cinema.jpg",
+        "bytes": 37130,
+        "sha256": "f8f93c70b5c18c8a6b538f336632246e8c1585f61e2002fff834c461c5053317",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/laura_stephanie_cinema.jpg",
+            "legacyAssetPath": "laura_stephanie_cinema.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "laura_lester",
+            "scanId": "laura_stephanie_cinema",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/laura_stephanie_cinema.jpg",
+            "legacyAssetPath": "laura_stephanie_cinema.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "stephanie_lester",
+            "scanId": "laura_stephanie_cinema",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/laura_stephanie_cinema.jpg",
+            "legacyAssetPath": "laura_stephanie_cinema.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "laura_stephanie_cinema",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "lawrence_lester_portrait.jpg",
+        "bytes": 88344,
+        "sha256": "569762fce26159dd1c6bb723415fc986b8f86e9a025e586406907a401bde9512",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/lawrence_lester_portrait.jpg",
+            "legacyAssetPath": "lawrence_lester_portrait.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "larry_lester",
+            "scanId": "lawrence_lester_portrait",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/lawrence_lester_portrait.jpg",
+            "legacyAssetPath": "lawrence_lester_portrait.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "lawrence_lester_portrait",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "leon_hirsch_ars_back.jpg",
+        "bytes": 2182278,
+        "sha256": "df965a547fd543decde7def2469bc22ad6cb78ff0a232ae880f6f789271fb294",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/leon_hirsch_ars_back.jpg",
+            "legacyAssetPath": "leon_hirsch_ars_back.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "leon_hirsch",
+            "scanId": "leon_hirsch_ars_back",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/leon_hirsch_ars_back.jpg",
+            "legacyAssetPath": "leon_hirsch_ars_back.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "leon_hirsch_ars_back",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "leon_hirsch_ars_front.jpg",
+        "bytes": 1768548,
+        "sha256": "4512595f350fd7adbc452de883a1cbe1f3de1a27bd832610201bf1d7285bebf5",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/leon_hirsch_ars_front.jpg",
+            "legacyAssetPath": "leon_hirsch_ars_front.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "leon_hirsch",
+            "scanId": "leon_hirsch_ars_front",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/leon_hirsch_ars_front.jpg",
+            "legacyAssetPath": "leon_hirsch_ars_front.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "leon_hirsch_ars_front",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "leon_hirsch.jpg",
+        "bytes": 36760,
+        "sha256": "6dd2790b41ebbe5b4a4fcf2fecdc27702778809797f68853aef99736f010d30d",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/leon_hirsch.jpg",
+            "legacyAssetPath": "leon_hirsch.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "leon_hirsch"
+          }
+        ]
+      },
+      {
+        "path": "leonid_erman_full.jpg",
+        "bytes": 42891,
+        "sha256": "91c4822e445ccb997f021144438e4f330005bdb309e5ade0452b8f4ac8f0fdbb",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/leonid_erman_full.jpg",
+            "legacyAssetPath": "leonid_erman_full.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "leonid_erman",
+            "scanId": "portrait_leonid_erman",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/leonid_erman_full.jpg",
+            "legacyAssetPath": "leonid_erman_full.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "portrait_leonid_erman",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "leonid_erman.jpg",
+        "bytes": 41059,
+        "sha256": "bf93372ff270b59be33648e8bfd64741a3b5941e102a0e530dd19119044e6db0",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/leonid_erman.jpg",
+            "legacyAssetPath": "leonid_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "leonid_erman"
+          }
+        ]
+      },
+      {
+        "path": "lev_erman_full.jpg",
+        "bytes": 750174,
+        "sha256": "729ff2aa1ff83d6c9566a1a26faedec9630451838831d0b48f2a6a6945fa1641",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/lev_erman_full.jpg",
+            "legacyAssetPath": "lev_erman_full.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "lev_erman",
+            "scanId": "portrait_lev_erman",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/lev_erman_full.jpg",
+            "legacyAssetPath": "lev_erman_full.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "portrait_lev_erman",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "lev_erman.jpg",
+        "bytes": 46234,
+        "sha256": "b47e924ca67a41c0f8b0029fbce8b1d1db49cfe26cc6ba8de9b257d860dfe841",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/lev_erman.jpg",
+            "legacyAssetPath": "lev_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "lev_erman"
+          }
+        ]
+      },
+      {
+        "path": "luba_barskaya.jpg",
+        "bytes": 42801,
+        "sha256": "a74585ed53ba1c7f7223ceb19651f831c632f7216a7568e04c5ba10c6a138394",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/luba_barskaya.jpg",
+            "legacyAssetPath": "luba_barskaya.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "luba_barskaya"
+          }
+        ]
+      },
+      {
+        "path": "luba_blanche_girls.jpg",
+        "bytes": 275185,
+        "sha256": "d215be5fe4b0a9e993612ce4207841f85aa91eeacf476120fe0cbd42cdbd4c7f",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/luba_blanche_girls.jpg",
+            "legacyAssetPath": "luba_blanche_girls.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "luba_barskaya",
+            "scanId": "luba_blanche_girls",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/luba_blanche_girls.jpg",
+            "legacyAssetPath": "luba_blanche_girls.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "blanche_erman",
+            "scanId": "luba_blanche_girls",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/luba_blanche_girls.jpg",
+            "legacyAssetPath": "luba_blanche_girls.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "laura_lester",
+            "scanId": "luba_blanche_girls",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/luba_blanche_girls.jpg",
+            "legacyAssetPath": "luba_blanche_girls.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "bj_erman",
+            "scanId": "luba_blanche_girls",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/luba_blanche_girls.jpg",
+            "legacyAssetPath": "luba_blanche_girls.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "luba_blanche_girls",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "mark_erman.jpg",
+        "bytes": 25225,
+        "sha256": "2a96e976ed3f9215801404f6811ba006c46ed94e5a354bee84ec8e50deba6378",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/mark_erman.jpg",
+            "legacyAssetPath": "mark_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "mark_erman"
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/mark_erman.jpg",
+            "legacyAssetPath": "mark_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "mark_erman",
+            "scanId": "mark_erman_photo",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/mark_erman.jpg",
+            "legacyAssetPath": "mark_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "mark_erman_photo",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "matthew_lester_portrait.jpg",
+        "bytes": 86626,
+        "sha256": "c0fd175219bbc87aeecda39cde732050d09fa363da09ffecbb41c54dc0faf56d",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/matthew_lester_portrait.jpg",
+            "legacyAssetPath": "matthew_lester_portrait.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "matthew_lester",
+            "scanId": "matthew_lester_portrait",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/matthew_lester_portrait.jpg",
+            "legacyAssetPath": "matthew_lester_portrait.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "matthew_lester_portrait",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "matthew_lester.jpg",
+        "bytes": 56419,
+        "sha256": "9a3e6746cb0ae04a5b3d5e8d8f84a592afbc350b73b122e900de93a1fa1f7772",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/matthew_lester.jpg",
+            "legacyAssetPath": "matthew_lester.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "matthew_lester"
+          }
+        ]
+      },
+      {
+        "path": "nahum_massell_1905.jpg",
+        "bytes": 450387,
+        "sha256": "807f50db26cb36a70b565a08028f0e91c27ffa15f83c562ac27a91e886d2f747",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/nahum_massell_1905.jpg",
+            "legacyAssetPath": "nahum_massell_1905.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "mordicai_massell",
+            "scanId": "nahum_1905",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/nahum_massell_1905.jpg",
+            "legacyAssetPath": "nahum_massell_1905.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "nahum_massell",
+            "scanId": "nahum_1905",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/nahum_massell_1905.jpg",
+            "legacyAssetPath": "nahum_massell_1905.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "rose_massell",
+            "scanId": "nahum_1905",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/nahum_massell_1905.jpg",
+            "legacyAssetPath": "nahum_massell_1905.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "jacob_massell",
+            "scanId": "nahum_1905",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/nahum_massell_1905.jpg",
+            "legacyAssetPath": "nahum_massell_1905.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "ida_massell",
+            "scanId": "nahum_1905",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/nahum_massell_1905.jpg",
+            "legacyAssetPath": "nahum_massell_1905.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "vera_massell",
+            "scanId": "nahum_1905",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/nahum_massell_1905.jpg",
+            "legacyAssetPath": "nahum_massell_1905.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "alexander_massell",
+            "scanId": "nahum_1905",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/nahum_massell_1905.jpg",
+            "legacyAssetPath": "nahum_massell_1905.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "samuel_massell",
+            "scanId": "nahum_1905",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/nahum_massell_1905.jpg",
+            "legacyAssetPath": "nahum_massell_1905.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "nahum_1905",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "pennsylvania_1906.jpg",
+        "bytes": 261316,
+        "sha256": "49536e6130debcd89cf29fc8523c6ba6937b62479f31edfc0209cba922747a36",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/pennsylvania_1906.jpg",
+            "legacyAssetPath": "pennsylvania_1906.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "mother_erman",
+            "scanId": "pennsylvania_1906",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/pennsylvania_1906.jpg",
+            "legacyAssetPath": "pennsylvania_1906.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "hillel",
+            "scanId": "pennsylvania_1906",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/pennsylvania_1906.jpg",
+            "legacyAssetPath": "pennsylvania_1906.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "rachel",
+            "scanId": "pennsylvania_1906",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/pennsylvania_1906.jpg",
+            "legacyAssetPath": "pennsylvania_1906.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "isaac_erman",
+            "scanId": "pennsylvania_1906",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/pennsylvania_1906.jpg",
+            "legacyAssetPath": "pennsylvania_1906.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "bela_erman",
+            "scanId": "pennsylvania_1906",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/pennsylvania_1906.jpg",
+            "legacyAssetPath": "pennsylvania_1906.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "sima_erman",
+            "scanId": "pennsylvania_1906",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/pennsylvania_1906.jpg",
+            "legacyAssetPath": "pennsylvania_1906.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "sarra_erman",
+            "scanId": "pennsylvania_1906",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/pennsylvania_1906.jpg",
+            "legacyAssetPath": "pennsylvania_1906.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "solomon_erman",
+            "scanId": "pennsylvania_1906",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/pennsylvania_1906.jpg",
+            "legacyAssetPath": "pennsylvania_1906.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "beniamin_erman",
+            "scanId": "pennsylvania_1906",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/pennsylvania_1906.jpg",
+            "legacyAssetPath": "pennsylvania_1906.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "pennsylvania_1906",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "probate_will_1934.jpg",
+        "bytes": 307938,
+        "sha256": "a8d238a87b1317c024038e3ee0e2f04708e943733c886980ba34f5d1cabe0ed6",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/probate_will_1934.jpg",
+            "legacyAssetPath": "probate_will_1934.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "hillel",
+            "scanId": "probate_will",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/probate_will_1934.jpg",
+            "legacyAssetPath": "probate_will_1934.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "rachel",
+            "scanId": "probate_will",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/probate_will_1934.jpg",
+            "legacyAssetPath": "probate_will_1934.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "samuel_erman",
+            "scanId": "probate_will",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/probate_will_1934.jpg",
+            "legacyAssetPath": "probate_will_1934.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "isaac_erman",
+            "scanId": "probate_will",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/probate_will_1934.jpg",
+            "legacyAssetPath": "probate_will_1934.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "luba_barskaya",
+            "scanId": "probate_will",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/probate_will_1934.jpg",
+            "legacyAssetPath": "probate_will_1934.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "solomon_erman",
+            "scanId": "probate_will",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/probate_will_1934.jpg",
+            "legacyAssetPath": "probate_will_1934.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "beniamin_erman",
+            "scanId": "probate_will",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/probate_will_1934.jpg",
+            "legacyAssetPath": "probate_will_1934.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "abram_erman",
+            "scanId": "probate_will",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/probate_will_1934.jpg",
+            "legacyAssetPath": "probate_will_1934.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "probate_will",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "rachel_erman.jpg",
+        "bytes": 23559,
+        "sha256": "db497c6f1f66a7d4cdc48d8ee8a43f2842346cedeb13dcb1376dd0a94a38f705",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/rachel_erman.jpg",
+            "legacyAssetPath": "rachel_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "rachel"
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/rachel_erman.jpg",
+            "legacyAssetPath": "rachel_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "rachel",
+            "scanId": "portrait_rachel",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/rachel_erman.jpg",
+            "legacyAssetPath": "rachel_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "portrait_rachel",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "robert_erman.jpg",
+        "bytes": 49820,
+        "sha256": "9690f4c703d6908049dc6df2bff25f560840ace4db1dd181d6e55f8c436a9e5b",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/robert_erman.jpg",
+            "legacyAssetPath": "robert_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "robert_erman"
+          }
+        ]
+      },
+      {
+        "path": "roza_medvedovskaya_1899.jpg",
+        "bytes": 2233505,
+        "sha256": "b90c39d5dfa13034425c225f70d67579f0cc9d47a149372d1d1bc987c6f126ba",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/roza_medvedovskaya_1899.jpg",
+            "legacyAssetPath": "roza_medvedovskaya_1899.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "roza_medvedovskaya",
+            "scanId": "roza_medvedovskaya_1899",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/roza_medvedovskaya_1899.jpg",
+            "legacyAssetPath": "roza_medvedovskaya_1899.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "roza_medvedovskaya_1899",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "roza_medvedovskaya.jpg",
+        "bytes": 43562,
+        "sha256": "1046dde38eaf7d0a82fcf470a8963a19f67cc92d9f215b7d54f55bb3fe2041fa",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/roza_medvedovskaya.jpg",
+            "legacyAssetPath": "roza_medvedovskaya.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "roza_medvedovskaya"
+          }
+        ]
+      },
+      {
+        "path": "samuel_erman_full.jpg",
+        "bytes": 2222830,
+        "sha256": "6b585c87dad64271296bba8b603cd41c86d5304e947dbb49b2479aa677967619",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/samuel_erman_full.jpg",
+            "legacyAssetPath": "samuel_erman_full.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "samuel_erman",
+            "scanId": "portrait_samuel_erman",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/samuel_erman_full.jpg",
+            "legacyAssetPath": "samuel_erman_full.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "portrait_samuel_erman",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "samuel_erman.jpg",
+        "bytes": 48254,
+        "sha256": "cc382b7075719533603d5088aaf718f33ce6bb3cb868fe155e9680e423233dae",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/samuel_erman.jpg",
+            "legacyAssetPath": "samuel_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "samuel_erman"
+          }
+        ]
+      },
+      {
+        "path": "samuel_nat_1906_1911.jpg",
+        "bytes": 364599,
+        "sha256": "b02394983a6a8bb5281af0149e1bfd6de41c08ee85f90f600767fd466d6ff902",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/samuel_nat_1906_1911.jpg",
+            "legacyAssetPath": "samuel_nat_1906_1911.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "samuel_erman",
+            "scanId": "samuel_nat",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/samuel_nat_1906_1911.jpg",
+            "legacyAssetPath": "samuel_nat_1906_1911.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "samuel_nat",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "sara_erman.jpg",
+        "bytes": 24816,
+        "sha256": "41b5845ad10c0a6b0c8590440e9b4ae4d9d158ab6bac0d3acba5aa1320a4e9d1",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/sara_erman.jpg?v=2",
+            "legacyAssetPath": "sara_erman.jpg",
+            "sourceQuery": "?v=2",
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "sara_erman"
+          }
+        ]
+      },
+      {
+        "path": "sarah_and_family.jpg",
+        "bytes": 231884,
+        "sha256": "432e5ea510e7e82ed6084f011c0b0e3b5e081a894fd9e864ac034058f428bae7",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/sarah_and_family.jpg",
+            "legacyAssetPath": "sarah_and_family.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "sara_erman",
+            "scanId": "sarah_and_family",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/sarah_and_family.jpg",
+            "legacyAssetPath": "sarah_and_family.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "bj_erman",
+            "scanId": "sarah_and_family",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/sarah_and_family.jpg",
+            "legacyAssetPath": "sarah_and_family.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "andrew_erman",
+            "scanId": "sarah_and_family",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/sarah_and_family.jpg",
+            "legacyAssetPath": "sarah_and_family.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "sarah_and_family",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "sarah_josh_nolcha_andrew.jpg",
+        "bytes": 37070,
+        "sha256": "14c5ddfbcca9124baf18deb73bba0a8bf2ced7a1b10d1d28b22fcca516762d35",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/sarah_josh_nolcha_andrew.jpg",
+            "legacyAssetPath": "sarah_josh_nolcha_andrew.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "sara_erman",
+            "scanId": "sarah_josh_nolcha_andrew",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/sarah_josh_nolcha_andrew.jpg",
+            "legacyAssetPath": "sarah_josh_nolcha_andrew.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "josh_erman",
+            "scanId": "sarah_josh_nolcha_andrew",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/sarah_josh_nolcha_andrew.jpg",
+            "legacyAssetPath": "sarah_josh_nolcha_andrew.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "bj_erman",
+            "scanId": "sarah_josh_nolcha_andrew",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/sarah_josh_nolcha_andrew.jpg",
+            "legacyAssetPath": "sarah_josh_nolcha_andrew.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "andrew_erman",
+            "scanId": "sarah_josh_nolcha_andrew",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/sarah_josh_nolcha_andrew.jpg",
+            "legacyAssetPath": "sarah_josh_nolcha_andrew.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "sarah_josh_nolcha_andrew",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "sarra_erman.jpg",
+        "bytes": 29291,
+        "sha256": "2a7cdf88dbc1daf0b450b2d7a8f90deb69385f6e6a89fbc86708192ef7a69c52",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/sarra_erman.jpg",
+            "legacyAssetPath": "sarra_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "sarra_erman"
+          }
+        ]
+      },
+      {
+        "path": "scott_lester_portrait.jpg",
+        "bytes": 67622,
+        "sha256": "05e203e633e5334930ebcbba7992b7678fb4e6de6052b2def04feb89d195ba7d",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/scott_lester_portrait.jpg",
+            "legacyAssetPath": "scott_lester_portrait.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "scott_lester",
+            "scanId": "scott_lester_portrait",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/scott_lester_portrait.jpg",
+            "legacyAssetPath": "scott_lester_portrait.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "scott_lester_portrait",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "scott_lester_wedding.jpg",
+        "bytes": 300066,
+        "sha256": "6963ea6b167a3062351140d944f8b8356840778a7b2d40fe0e72080ca2eedeef",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/scott_lester_wedding.jpg",
+            "legacyAssetPath": "scott_lester_wedding.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "laura_lester",
+            "scanId": "scott_lester_wedding",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/scott_lester_wedding.jpg",
+            "legacyAssetPath": "scott_lester_wedding.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "larry_lester",
+            "scanId": "scott_lester_wedding",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/scott_lester_wedding.jpg",
+            "legacyAssetPath": "scott_lester_wedding.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "scott_lester",
+            "scanId": "scott_lester_wedding",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/scott_lester_wedding.jpg",
+            "legacyAssetPath": "scott_lester_wedding.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "scott_lester_wedding",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "scott_lester.jpg",
+        "bytes": 31119,
+        "sha256": "32a5224890b3c633aeb47e3d125a3e06344e87df930f04f2fa55bd1cc36ef802",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/scott_lester.jpg",
+            "legacyAssetPath": "scott_lester.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "scott_lester"
+          }
+        ]
+      },
+      {
+        "path": "sergey_erman.jpg",
+        "bytes": 48077,
+        "sha256": "5e4c41fb7b86c22d91febc23fd3b059c91d1a70e0b44d3d7b8209cfe9db35d62",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/sergey_erman.jpg",
+            "legacyAssetPath": "sergey_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "sergey_erman"
+          }
+        ]
+      },
+      {
+        "path": "sima_erman.jpg",
+        "bytes": 27946,
+        "sha256": "a90d506fda64b36f47b79d69c074ccd10ebc8e670e2af21292916de0e1e12dcc",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/sima_erman.jpg",
+            "legacyAssetPath": "sima_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "sima_erman"
+          }
+        ]
+      },
+      {
+        "path": "solomon_erman.jpg",
+        "bytes": 29776,
+        "sha256": "73faa1d950eeb2b42d91edc7b7ad79e5abd29d6e2dad27facb1843d64375f877",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/solomon_erman.jpg",
+            "legacyAssetPath": "solomon_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "solomon_erman"
+          }
+        ]
+      },
+      {
+        "path": "sophie_erman_full.jpg",
+        "bytes": 162027,
+        "sha256": "2ecb7f2ce9cfcdf11a64e33a6e58f05660080f4ce322a9b4a5e8899d7b38bdab",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/sophie_erman_full.jpg",
+            "legacyAssetPath": "sophie_erman_full.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "sophie_erman",
+            "scanId": "portrait_sophie_erman",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/sophie_erman_full.jpg",
+            "legacyAssetPath": "sophie_erman_full.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "portrait_sophie_erman",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "sophie_erman.jpg",
+        "bytes": 28330,
+        "sha256": "1f610bd86e1c8c4b31bc181d7ea78a0d64c56d476014318f56701f63a321b15f",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/sophie_erman.jpg",
+            "legacyAssetPath": "sophie_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "sophie_erman"
+          }
+        ]
+      },
+      {
+        "path": "stephanie_lester.jpg",
+        "bytes": 37837,
+        "sha256": "1382b4697ba349a914052a1a199af6fd5bc6a3233b9d995ca41724139358b06c",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/stephanie_lester.jpg",
+            "legacyAssetPath": "stephanie_lester.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "stephanie_lester"
+          }
+        ]
+      },
+      {
+        "path": "toren_birth_1932.jpg",
+        "bytes": 199815,
+        "sha256": "7c56fc93950565296b7b11f97dfeed4a4d7597bb3af8017adeed681b44bada6c",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/toren_birth_1932.jpg",
+            "legacyAssetPath": "toren_birth_1932.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "beniamin_erman",
+            "scanId": "toren_birth_1932",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/toren_birth_1932.jpg",
+            "legacyAssetPath": "toren_birth_1932.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "antonina_pozdnyakova",
+            "scanId": "toren_birth_1932",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/toren_birth_1932.jpg",
+            "legacyAssetPath": "toren_birth_1932.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "toren_erman",
+            "scanId": "toren_birth_1932",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/toren_birth_1932.jpg",
+            "legacyAssetPath": "toren_birth_1932.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "toren_birth_1932",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "toren_child_1934_cap.jpg",
+        "bytes": 989534,
+        "sha256": "9d79fa6842dc619db4d2866645abb7e7c1dff7e33c3b34bc0a642af7dbcb3d5c",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/toren_child_1934_cap.jpg",
+            "legacyAssetPath": "toren_child_1934_cap.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "toren_erman",
+            "scanId": "toren_child_1934_cap",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/toren_child_1934_cap.jpg",
+            "legacyAssetPath": "toren_child_1934_cap.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "toren_child_1934_cap",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "toren_child_1934.jpg",
+        "bytes": 1045245,
+        "sha256": "fad81d5474540b22635af398c5524255050b5f46e717ba65cb468acf8be9bbef",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/toren_child_1934.jpg",
+            "legacyAssetPath": "toren_child_1934.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "toren_erman",
+            "scanId": "toren_child_1934",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/toren_child_1934.jpg",
+            "legacyAssetPath": "toren_child_1934.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "toren_child_1934",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "toren_erman.jpg",
+        "bytes": 46921,
+        "sha256": "715eb87c94d320d9907cd140ae2573c24214e100cd653dd5b71d55f7f6f5fd31",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/toren_erman.jpg",
+            "legacyAssetPath": "toren_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "toren_erman"
+          }
+        ]
+      },
+      {
+        "path": "toren_evgenia_1981_kolchugino.jpg",
+        "bytes": 251384,
+        "sha256": "ef394401956068062354ec208d7f11086b1339b98358c0affeb1558bc35e6f57",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/toren_evgenia_1981_kolchugino.jpg",
+            "legacyAssetPath": "toren_evgenia_1981_kolchugino.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "toren_erman",
+            "scanId": "toren_evgenia_1981_kolchugino",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/toren_evgenia_1981_kolchugino.jpg",
+            "legacyAssetPath": "toren_evgenia_1981_kolchugino.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "evgenia_erman",
+            "scanId": "toren_evgenia_1981_kolchugino",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/toren_evgenia_1981_kolchugino.jpg",
+            "legacyAssetPath": "toren_evgenia_1981_kolchugino.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "toren_evgenia_1981_kolchugino",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "toren_lyudmila_grave.jpg",
+        "bytes": 192026,
+        "sha256": "b03c90a91ac49284916a11d6508869d6c5d8e93cd0302ad6f9ce663f9f18ea1a",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/toren_lyudmila_grave.jpg",
+            "legacyAssetPath": "toren_lyudmila_grave.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "toren_erman",
+            "scanId": "toren_lyudmila_grave",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/toren_lyudmila_grave.jpg",
+            "legacyAssetPath": "toren_lyudmila_grave.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "lyudmila_andrianova",
+            "scanId": "toren_lyudmila_grave",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/toren_lyudmila_grave.jpg",
+            "legacyAssetPath": "toren_lyudmila_grave.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "toren_lyudmila_grave",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "toren_yulia_evgenia_1981.jpg",
+        "bytes": 219155,
+        "sha256": "337c8042c1b3a2f0a8432b80c796ce057bb146a1478b0b3d00d24451ef506271",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/toren_yulia_evgenia_1981.jpg",
+            "legacyAssetPath": "toren_yulia_evgenia_1981.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "toren_erman",
+            "scanId": "toren_yulia_evgenia_1981",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/toren_yulia_evgenia_1981.jpg",
+            "legacyAssetPath": "toren_yulia_evgenia_1981.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "yulia_smirnova",
+            "scanId": "toren_yulia_evgenia_1981",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/toren_yulia_evgenia_1981.jpg",
+            "legacyAssetPath": "toren_yulia_evgenia_1981.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "evgenia_erman",
+            "scanId": "toren_yulia_evgenia_1981",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/toren_yulia_evgenia_1981.jpg",
+            "legacyAssetPath": "toren_yulia_evgenia_1981.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "toren_yulia_evgenia_1981",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "veendam_1928_abram.jpg",
+        "bytes": 280833,
+        "sha256": "eb401326250d9f4d8ac9a0e8a927877dcd3b8d5f64ab09327b8fe22bc88e833a",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/veendam_1928_abram.jpg",
+            "legacyAssetPath": "veendam_1928_abram.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "iosif_erman",
+            "scanId": "veendam_1928",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/veendam_1928_abram.jpg",
+            "legacyAssetPath": "veendam_1928_abram.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "abram_erman",
+            "scanId": "veendam_1928",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/veendam_1928_abram.jpg",
+            "legacyAssetPath": "veendam_1928_abram.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "veendam_1928",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "vostryakovo_erman.jpg",
+        "bytes": 153651,
+        "sha256": "6bfc5f4c6cf9d31f63dfb4ab25cdfc4891123e09bd8dc1320c8118d213bc6902",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/vostryakovo_erman.jpg",
+            "legacyAssetPath": "vostryakovo_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "isaac_khersonsky",
+            "scanId": "vostryakovo",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/vostryakovo_erman.jpg",
+            "legacyAssetPath": "vostryakovo_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "rachel",
+            "scanId": "vostryakovo",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/vostryakovo_erman.jpg",
+            "legacyAssetPath": "vostryakovo_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "iosif_erman",
+            "scanId": "vostryakovo",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/vostryakovo_erman.jpg",
+            "legacyAssetPath": "vostryakovo_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "bela_erman",
+            "scanId": "vostryakovo",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/vostryakovo_erman.jpg",
+            "legacyAssetPath": "vostryakovo_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "sima_erman",
+            "scanId": "vostryakovo",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/vostryakovo_erman.jpg",
+            "legacyAssetPath": "vostryakovo_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "sarra_erman",
+            "scanId": "vostryakovo",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/vostryakovo_erman.jpg",
+            "legacyAssetPath": "vostryakovo_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "personId": "lev_erman",
+            "scanId": "vostryakovo",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/vostryakovo_erman.jpg",
+            "legacyAssetPath": "vostryakovo_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "family",
+            "isEvidenceArtifact": true,
+            "scanId": "vostryakovo",
+            "mediaCategory": "evidence",
+            "requiresMembership": true
+          }
+        ]
+      },
+      {
+        "path": "yulia_smirnova.jpg",
+        "bytes": 42290,
+        "sha256": "adb71d018b99997280f167ddb20e8cf9cf7726e70598a69e5e7c62c0ce8f8803",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/yulia_smirnova.jpg",
+            "legacyAssetPath": "yulia_smirnova.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "yulia_smirnova"
+          }
+        ]
+      },
+      {
+        "path": "yury_erman_office.jpg",
+        "bytes": 37935,
+        "sha256": "79ebc8201ef40f89d8ecf2788689384ab6309020466f4c76acd91470e5034366",
+        "references": [
+          {
+            "sourceKind": "scan",
+            "file": "assets/yury_erman_office.jpg",
+            "legacyAssetPath": "yury_erman_office.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "yury_erman",
+            "scanId": "yury_erman_office",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          },
+          {
+            "sourceKind": "scan",
+            "file": "assets/yury_erman_office.jpg",
+            "legacyAssetPath": "yury_erman_office.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "scanId": "yury_erman_office",
+            "mediaCategory": "ordinary_photo",
+            "requiresMembership": false
+          }
+        ]
+      },
+      {
+        "path": "yury_erman.jpg",
+        "bytes": 36045,
+        "sha256": "f1c5a6a0e32242d4733f786fa60f051703b834cb2f218a3fd489e19eb5c3a54f",
+        "references": [
+          {
+            "sourceKind": "avatar",
+            "file": "assets/yury_erman.jpg",
+            "legacyAssetPath": "yury_erman.jpg",
+            "sourceQuery": null,
+            "visibility": "public",
+            "isEvidenceArtifact": false,
+            "personId": "yury_erman"
+          }
+        ]
+      }
+    ]
+  },
+  "publicPolicy": {
+    "defaultPersonDataVisibility": "public",
+    "defaultAvatarVisibility": "public",
+    "ordinaryPhotoVisibility": "public",
+    "evidenceVisibility": "family",
+    "evidenceRequiresMembership": true,
+    "evidenceIncludes": [
+      "archival documents",
+      "certificates",
+      "manifests",
+      "wills",
+      "passports",
+      "grave/document evidence",
+      "captions and explanatory text attached to scans"
+    ]
+  }
+}

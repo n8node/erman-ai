@@ -1,0 +1,972 @@
+---
+description: Family Atlas — подробный план реализации, изоляция от Erman AI, SSO, i18n и production deployment
+globs: ["FAMILY/**", "family/**", "family-*", "docs/family/**", "docker-compose.family*", "nginx/**"]
+alwaysApply: true
+---
+
+# Family Atlas / family.erman.ai — план реализации и обязательные правила
+
+## 0. Назначение документа
+
+Этот документ является обязательным планом реализации полноценного семейного атласа на базе исходного статического проекта:
+
+```text
+D:\Cursor Project\Erman Ai NEW\FAMILY
+```
+
+Целевой адрес:
+
+```text
+https://family.erman.ai
+```
+
+Основное требование: семейный проект развивается рядом с Erman AI, но не должен ломать, останавливать или ухудшать работу существующего `erman.ai`.
+
+При конфликте между скоростью разработки и безопасностью действующей платформы приоритет всегда у безопасности и обратимости изменений.
+
+## 1. Зафиксированные решения
+
+### 1.0. Один Git-репозиторий и monorepo
+
+Новый проект Family Atlas хранится в том же Git-репозитории, что и Erman AI:
+
+```text
+github.com/{username}/erman-ai
+```
+
+Структура репозитория:
+
+```text
+erman-ai/
+  backend/                 # существующий backend erman.ai
+  frontend/                # существующий frontend erman.ai
+  nginx/
+  scripts/
+  docker-compose.yml
+  docker-compose.prod.yml
+  FAMILY/                  # исходный статический архив/reference snapshot
+  family/                  # новый production-код Family Atlas
+    frontend/
+    backend/
+    import/
+    media/
+    docker-compose.family.yml
+    docker-compose.family.prod.yml
+    README.md
+```
+
+`FAMILY/` и `family/` — разные каталоги с разным назначением:
+
+- `FAMILY/` сохраняется как неизменяемый legacy reference snapshot;
+- `family/` содержит новый полноценный проект с frontend, backend, importer, migrations и deployment-файлами.
+
+Production branch для всего monorepo — `main`. Family не получает отдельную production-ветку `family-main` и не хранится в отдельном Git-репозитории.
+
+Используемые ветки:
+
+```text
+main                         # production для Erman AI и Family Atlas
+develop                      # staging/integration
+feat/family-atlas-foundation
+feat/family-import
+feat/family-sso
+feat/family-admin
+fix/family-...
+```
+
+Изменения Family разрабатываются в `feat/*`, проверяются через `develop`, а затем вливаются в общий `main` через Pull Request. Изменения основного Erman AI и Family должны иметь независимые review/test checks, даже если попадают в один PR.
+
+Один репозиторий не означает общий runtime deployment:
+
+```text
+main Git repository
+  ├── Erman AI deployment → compose project erman-ai
+  └── Family deployment   → compose project family-prod
+```
+
+Family deployment использует тот же checkout и тот же commit `main`, но запускает только family compose-файлы и family services. Он не должен пересобирать, останавливать или мигрировать основной Erman AI stack.
+
+### 1.1. Отдельный продуктовый модуль
+
+Family Atlas — самостоятельный продуктовый модуль с собственными:
+
+- frontend-контейнером;
+- backend-контейнером;
+- PostgreSQL-базой или отдельной database/schema с независимым владельцем;
+- volume для фотографий и документов;
+- миграциями;
+- health endpoints;
+- логами;
+- backup/restore процедурами;
+- CI/CD и release-процедурой.
+
+Не встраивать семейную бизнес-логику прямо в существующие большие handler/service/repository-файлы Erman AI без крайней необходимости.
+
+### 1.2. Максимальная изоляция контейнеров
+
+Предпочтительная production-схема:
+
+```text
+erman-ai compose project:
+  erman-nginx
+  erman-backend
+  erman-frontend
+  erman-postgres
+  erman-mysql
+  erman-wordpress
+  erman-journal-preprocessor
+
+family compose project:
+  family-frontend
+  family-backend
+  family-postgres
+  family-media
+  family-migrations/one-shot jobs
+```
+
+Допустимо использовать общий внешний Nginx как единственную точку входа, потому что на сервере порты 80/443 уже заняты. Все остальные family-сервисы должны быть отдельными контейнерами и не должны публиковать PostgreSQL, media или backend-порты наружу.
+
+Если отдельная база слишком дорога по ресурсам, fallback-вариант — отдельная PostgreSQL database и отдельный DB user внутри уже существующего PostgreSQL-контейнера. Этот вариант допустим только после проверки ресурсов и с отдельными credentials. Изменения family migrations не должны автоматически выполняться основным backend.
+
+### 1.3. Гибридная авторизация
+
+Использовать общий аккаунт Erman AI, но отдельное семейное членство и семейные роли:
+
+```text
+users                 — общий аккаунт Erman AI
+family_memberships    — отдельное членство в Family Atlas
+family_roles          — family_viewer, family_member, family_editor, family_admin
+```
+
+Права Erman AI и права Family Atlas не смешивать:
+
+```text
+global_role != family_role
+```
+
+На первом безопасном этапе использовать SSO handoff через основной auth backend:
+
+1. пользователь авторизуется на `erman.ai`;
+2. пользователь открывает `family.erman.ai`;
+3. Family frontend отправляет пользователя на endpoint начала SSO в Erman AI;
+4. Erman backend проверяет существующую сессию;
+5. Erman backend выдаёт одноразовый короткоживущий handoff code;
+6. Family backend обменивает code на данные пользователя и создаёт host-only session cookie для `family.erman.ai`;
+7. Family backend проверяет `family_memberships`.
+
+Не менять cookie Erman AI на Domain `.erman.ai` в первом релизе без отдельного threat-model, тестов и rollback. Текущая cookie является host-only, поэтому прямое предположение о доступности сессии на поддомене запрещено.
+
+В будущем можно перейти на общий domain cookie, но это отдельная security-задача, а не часть MVP.
+
+### 1.4. Семейные роли
+
+```text
+family_viewer
+  - просмотр опубликованных материалов, разрешённых пользователю
+
+family_member
+  - просмотр семейного атласа и материалов с visibility=family
+  - предложения исправлений/комментарии, если функция включена
+
+family_editor
+  - создание и редактирование people, relationships, facts, sources, media
+  - не может назначать family_admin
+  - не может менять системные настройки и права владельца
+
+family_admin
+  - все права editor
+  - приглашение и блокировка family members
+  - изменение семейных ролей кроме владельца/superadmin
+  - управление visibility
+  - аудит и восстановление записей
+```
+
+Global `superadmin` Erman AI может получить полный доступ к Family Atlas только через явно проверяемое правило доступа, но это не должно автоматически превращать каждого `superadmin` в редактора семейных данных без audit log.
+
+### 1.5. Мультиязычность
+
+Family Atlas использует существующую i18n-концепцию Erman AI, но не должен жёстко импортировать исходный frontend Erman AI.
+
+Для Family Atlas:
+
+- default locale: `en`;
+- supported locales MVP: `en`, `ru`;
+- все UI-строки — через `next-intl`/единый translation contract;
+- ключи Family Atlas имеют namespace `family.*`;
+- язык профиля пользователя берётся через SSO user payload или authenticated API;
+- ручной выбор языка сохраняется в cookie Family Atlas и, при наличии endpoint, в общем профиле;
+- fallback: выбранный язык → English → безопасный key/fallback;
+- основной интерфейс family — английский;
+- переводимые генеалогические данные не смешивать с UI-переводами.
+
+Содержательные переводы хранить отдельно:
+
+```text
+family_people_translations
+family_facts_translations
+family_sources_translations
+family_branches_translations
+family_media_translations
+```
+
+До появления полного перевода допускается English-first seed с пометкой отсутствующего RU-перевода. Не оставлять русские строки напрямую в TypeScript/JS как рабочую локализацию.
+
+### 1.6. Публичность семейного атласа
+
+Family Atlas является публичным по содержательным генеалогическим данным:
+
+```text
+public:
+  - люди и их имена;
+  - биографии и обычные текстовые факты;
+  - родственные связи;
+  - семейные ветви и поколения;
+  - города и маршруты миграций;
+  - события временной шкалы;
+  - обычные портреты/аватары, если они не являются документальным доказательством.
+```
+
+Закрытыми по умолчанию являются доказательные материалы из текущей вкладки карточки `Scans`. Сам факт нахождения записи в legacy-массиве `SCANS` не означает, что она закрытая:
+
+```text
+family:
+  - архивные документы и их сканы;
+  - свидетельства, манифесты, завещания и паспорта;
+  - документальные изображения и изображения захоронений, если они используются как evidence;
+  - title/caption/пояснение, относящиеся к такому документу или скану.
+
+Публичными остаются обычные фотографии людей, портреты и семейные снимки, в том числе если они исторически были записаны в `SCANS`. Для каждого media object при импорте определяется `media_category` (`ordinary_photo` или `evidence`) и visibility. Подпись/пояснение наследует visibility соответствующего media object.
+```
+
+Правила доступа:
+
+1. Публичный API может возвращать факт и его текстовое описание, но не оригинал закрытого документа.
+2. Для закрытого scan API может вернуть только безопасный metadata placeholder, например наличие документа и требование входа.
+3. Оригиналы scans/evidence не должны лежать в публичном web directory или иметь постоянные публичные URL.
+4. Просмотр закрытых документов разрешён только authenticated Family members согласно membership/scope rules.
+5. Данные о живых людях требуют отдельной проверки приватности; публичность всей генеалогической записи не отменяет privacy override для конкретного человека, поля или media.
+6. `proof` и `visibility` независимы: документально подтверждённый факт может быть публичным как текст, а подтверждающий scan — закрытым.
+
+## 2. Целевая архитектура репозитория
+
+Сначала не переносить `FAMILY` поверх существующего `frontend`. Создать изолированную структуру:
+
+```text
+family/
+  frontend/
+    package.json
+    Dockerfile
+    next.config.ts
+    src/
+  backend/
+    go.mod
+    Dockerfile
+    cmd/server/
+    internal/
+    migrations/
+  import/
+    data.js snapshot
+    importer/
+  media/
+    README.md
+  docker-compose.family.yml
+  docker-compose.family.prod.yml
+  .env.family.example
+  README.md
+  docs/
+    data-model.md
+    permissions.md
+    deployment.md
+    restore.md
+```
+
+Исходный статический проект сохранить как reference snapshot до окончания миграции. Не удалять оригинальный `FAMILY` и не перезаписывать его во время импорта.
+
+## 3. Фазы реализации
+
+### Фаза 0 — инвентаризация и заморозка исходника
+
+1. Создать checksum/архив исходного `FAMILY`.
+2. Зафиксировать количество:
+   - nodes;
+   - edges;
+   - scans;
+   - assets;
+   - generations;
+   - branches.
+3. Составить отчёт о битых ссылках на изображения.
+4. Найти duplicate IDs, duplicate files и отсутствующие target/source edges.
+5. Сохранить snapshot `data.js`, `app.js`, `tree2d.js`, `chrono.js`, `styles.css`, `index.html`.
+6. Зафиксировать исходные screenshot/golden flows:
+   - запуск 3D;
+   - поиск Hillel Erman;
+   - открытие dossier;
+   - просмотр scans;
+   - 2D tree;
+   - chrono globe;
+   - фильтры;
+   - mobile layout.
+
+Никакой миграции данных без воспроизводимого исходного snapshot.
+
+### Фаза 1 — безопасная инфраструктура без изменений Erman AI
+
+1. Создать family compose-файлы отдельно от основного compose.
+2. Не добавлять family services в `docker-compose.yml` до локальной проверки.
+3. Назначить уникальные имена project/containers/volumes/networks.
+4. Не использовать те же имена volumes, что у Erman AI.
+5. Family backend слушает только внутренний порт.
+6. Family frontend слушает только внутренний порт.
+7. Family PostgreSQL не публикует порт на host.
+8. Media volume не публикуется напрямую через Nginx; выдача файлов только через авторизованный endpoint или подписанный URL.
+9. Добавить `/health` для family backend и `/api/v1/family/health` только как internal/proxied endpoint.
+10. Добавить resource limits, logging rotation и restart policy.
+11. Создать отдельный `.env.family` на сервере; не добавлять секреты в git.
+
+Результат: family stack запускается локально и на staging без изменения работающих контейнеров Erman AI.
+
+### Фаза 2 — модель данных и независимая база
+
+Минимальные таблицы:
+
+```text
+family_memberships
+family_invitations
+family_people
+family_people_translations
+family_relationships
+family_facts
+family_fact_translations
+family_sources
+family_media
+family_media_translations
+family_migrations
+family_branches
+family_generations
+family_visibility_rules
+family_audit_log
+family_settings
+```
+
+Каждая таблица должна иметь:
+
+- UUID или стабильный ID;
+- `created_at`, `updated_at`;
+- автора изменения, где применимо;
+- индексы на внешние ключи;
+- soft-delete там, где восстановление важно;
+- foreign keys;
+- check constraints для enum-подобных полей;
+- уникальные ограничения;
+- параметризованные SQL-запросы.
+
+Для людей сохранить исходный стабильный `legacy_id`, например `hillel`, чтобы связи после импорта не потерялись.
+
+Классификация доказательств должна сохранять исходную семантику:
+
+```text
+doc
+logic
+hypo
+```
+
+Visibility должна быть отдельным полем/правилом и не выводиться из proof.
+
+### Фаза 3 — importer из data.js
+
+Importer должен быть отдельной повторяемой командой, а не одноразовым ручным скриптом.
+
+Требования:
+
+1. Парсить исходный `data.js` безопасным способом, без выполнения произвольного JavaScript, если это возможно.
+2. Нормализовать записи в промежуточный JSON/NDJSON.
+3. Провалидировать все IDs и relations до записи в БД.
+4. Делать import в транзакции или batch с checkpoint.
+5. Быть идемпотентным: повторный запуск не создаёт дублей.
+6. Хранить report:
+   - imported;
+   - updated;
+   - skipped;
+   - failed;
+   - warnings.
+7. Не удалять записи, отсутствующие в новом snapshot, без отдельного `--allow-delete`.
+8. Копировать assets в family media storage с сохранением legacy filename.
+9. Проверять MIME/type и размер изображений.
+10. Создать после импорта отчёт сравнения с исходником:
+    - 114 legacy people должны быть учтены;
+    - 198 legacy relationships должны быть учтены;
+    - scans/media должны иметь доступные ссылки;
+    - каждый relationship source/target должен существовать.
+
+До запуска importer на production выполнить dry-run, staging import и restore test.
+
+### Фаза 4 — SSO и семейный доступ
+
+1. Добавить в основной Erman AI backend минимальный endpoint начала handoff, не меняя существующий login flow.
+2. Handoff code:
+   - одноразовый;
+   - TTL не более 60 секунд;
+   - привязан к redirect URI;
+   - привязан к client/audience `family`;
+   - не содержит пароль;
+   - не содержит полные чувствительные данные;
+   - хранится hashed или в защищённом временном хранилище;
+   - инвалидируется после обмена.
+3. Family backend обменивает code server-to-server.
+4. Family backend выпускает отдельную HttpOnly/Secure/SameSite cookie только для `family.erman.ai`.
+5. В family session хранить user ID, family membership ID, role, locale и expiry.
+6. Каждая family API request повторно проверяет membership/status/role.
+7. При отсутствии членства показывать страницу запроса доступа, а не данные.
+8. При блокировке membership немедленно запрещать доступ.
+9. Все admin/editor actions писать в `family_audit_log`.
+10. Не использовать frontend-only checks для защиты.
+
+### Фаза 5 — frontend migration
+
+1. Перенести визуальную часть исходного атласа в TypeScript/React-compatible boundary.
+2. Не переписывать 3D/2D/chrono одновременно с миграцией данных.
+3. Первый working frontend допускает адаптер `API → legacy-shaped view model`, чтобы `app.js`-подобная логика продолжала работать.
+4. После стабилизации адаптера постепенно заменить legacy fields на typed API models.
+5. Three.js использовать локально или через зафиксированную зависимость; не менять версию без visual regression.
+6. Сохранить 3D, 2D и chrono как три независимых view modules.
+7. Сохранить dossier, scans/lightbox, search, filters, generation rail и focus behaviour.
+8. Весь UI-текст перенести в `family.*` translation keys.
+9. Default locale family frontend — `en`.
+10. Данные отображать согласно locale с fallback на English.
+11. Скрывать restricted records до получения API response; не отдавать их из API вообще.
+
+### Фаза 6 — family admin
+
+Разделы:
+
+```text
+/admin/people
+/admin/relationships
+/admin/facts
+/admin/sources
+/admin/media
+/admin/branches
+/admin/migrations
+/admin/members
+/admin/invitations
+/admin/translations
+/admin/audit
+/admin/settings
+```
+
+Для каждого изменения:
+
+- server-side permission check;
+- validation;
+- optimistic concurrency через `updated_at`/version;
+- audit event;
+- понятная ошибка;
+- возможность отменить/восстановить критические изменения.
+
+Нельзя давать family editor endpoint управления memberships, system settings или owner account.
+
+### Фаза 7 — privacy и media
+
+Visibility минимум:
+
+```text
+public
+family
+restricted
+private
+```
+
+Для живых людей default должен быть не public, если администратор явно не разрешил публикацию.
+
+Media:
+
+- проверять content type, extension и размер;
+- генерировать thumbnail отдельно;
+- не использовать оригинальное имя как единственный storage key;
+- не выдавать private originals публичным URL;
+- использовать authorization check при скачивании;
+- вести audit download для restricted materials при необходимости;
+- иметь backup media volume отдельно от БД.
+
+### Фаза 8 — i18n и контентные переводы
+
+1. Подключить `next-intl` в отдельном family frontend.
+2. Создать `en` messages как обязательный полный набор.
+3. Создать `ru` messages с fallback.
+4. Добавить namespace `family.*` в существующий translation contract/admin.
+5. Не менять default locale текущего Erman AI: его замороженное правило `defaultLocale: ru` сохраняется.
+6. Для family default `en` реализовать на уровне family routing/config, не глобально.
+7. User profile locale использовать как предпочтение, но family может иметь отдельный cookie/local override.
+8. Переводы person/fact/source/media хранить как data translations, а не как UI messages.
+9. В API принимать locale и возвращать локализованное представление либо оба языка по admin-запросу.
+10. Добавить тест на отсутствие hardcoded Russian UI strings в family frontend.
+
+## 4. Локальная разработка
+
+### 4.1. Не запускать family через production compose
+
+Локальный запуск должен использовать отдельный:
+
+```text
+docker-compose.family.dev.yml
+```
+
+или отдельный compose project name:
+
+```bash
+docker compose -p family-dev -f family/docker-compose.family.yml up --build
+```
+
+Не выполнять без необходимости `docker compose down` из корня Erman AI: это может остановить действующие сервисы.
+
+### 4.2. Обязательные проверки до merge
+
+```bash
+cd family/backend && go test ./...
+cd family/frontend && npm run lint
+cd family/frontend && npm run build
+docker compose -p family-ci -f family/docker-compose.family.yml config
+```
+
+Отдельно проверять:
+
+- migration up/down на чистой family DB;
+- importer dry-run;
+- importer repeatability;
+- permissions matrix;
+- SSO expired/replayed/invalid code;
+- English/Russian locale fallback;
+- media authorization;
+- 3D/2D/chrono smoke tests.
+
+## 5. Первый staging deployment
+
+Первый deployment делать не на production и не изменять Nginx production до прохождения всех тестов.
+
+1. Создать ветку `feat/family-atlas-foundation`.
+2. Добавить family compose и Dockerfiles.
+3. Запустить отдельный staging stack:
+
+```bash
+docker compose -p family-staging \
+  --env-file .env.family.staging \
+  -f family/docker-compose.family.yml \
+  -f family/docker-compose.family.staging.yml \
+  up --build -d
+```
+
+4. Проверить:
+
+```bash
+docker compose -p family-staging ps
+curl -fsS http://127.0.0.1:<family-backend-test-port>/health
+curl -fsS http://127.0.0.1:<family-frontend-test-port>/
+```
+
+5. Выполнить migrations отдельной командой.
+6. Выполнить importer на копии данных.
+7. Проверить counts и golden flows.
+8. Уничтожить staging volumes только после сохранения import report:
+
+```bash
+docker compose -p family-staging down
+```
+
+Никогда не использовать имена production volumes в staging.
+
+## 6. Production DNS и SSL
+
+### 6.1. DNS
+
+До изменения Nginx создать DNS:
+
+```text
+A family.erman.ai -> production_server_ip
+```
+
+Проверить с нескольких resolvers:
+
+```bash
+dig +short family.erman.ai
+getent hosts family.erman.ai
+```
+
+Ничего не менять в сертификатах до подтверждения DNS.
+
+### 6.2. Сертификат
+
+Сначала проверить текущую certificate strategy. Не перезаписывать `nginx/ssl/fullchain.pem` и `privkey.pem` без backup и проверки текущих SAN.
+
+Предпочтительный вариант — новый сертификат, содержащий:
+
+```text
+erman.ai
+www.erman.ai
+family.erman.ai
+```
+
+либо отдельный сертификат только для `family.erman.ai`, если текущая процедура это поддерживает.
+
+Перед reload:
+
+```bash
+nginx -t
+```
+
+После reload проверить одновременно:
+
+```bash
+curl -fsS https://erman.ai/health
+curl -fsS https://family.erman.ai/health
+```
+
+Если family certificate operation требует остановки Nginx, делать её только в согласованное окно и с коротким rollback. Не останавливать Nginx для обычного family deploy.
+
+## 7. Первый production deployment
+
+### 7.1. Preflight и backup
+
+Перед первым family production deployment:
+
+1. Объявить maintenance/change window.
+2. Проверить `erman.ai`:
+
+```bash
+curl -fsS https://erman.ai/health
+docker compose -p erman-ai ps
+docker compose -p erman-ai logs --tail=100 backend nginx
+```
+
+3. Создать и проверить backup основной БД/WordPress по существующей процедуре.
+4. Создать backup конфигурации Nginx и сертификатов.
+5. Создать backup `.env` вне git с ограниченными правами.
+6. Проверить свободное место, RAM и Docker disk usage.
+7. Не выполнять destructive cleanup до проверки backup.
+
+### 7.2. Создание family env
+
+На сервере создать в том же monorepo checkout:
+
+```text
+/opt/erman-ai/family/.env.family
+```
+
+Это файл окружения Family, а не новый Git checkout. Основной `/opt/erman-ai/.env` и `/opt/erman-ai/family/.env.family` должны оставаться раздельными.
+
+Обязательные секреты:
+
+- `FAMILY_DATABASE_URL` или отдельные DB credentials;
+- `FAMILY_SESSION_SECRET`;
+- `FAMILY_SSO_CLIENT_SECRET`;
+- `FAMILY_MEDIA_SIGNING_SECRET`;
+- `FAMILY_PUBLIC_URL=https://family.erman.ai`;
+- `ERMAN_AUTH_BASE_URL=https://erman.ai`;
+- `ENVIRONMENT=production`.
+
+Права:
+
+```bash
+chmod 600 .env.family
+```
+
+Секреты не коммитить и не выводить в CI logs.
+
+### 7.3. Подъём family stack
+
+Использовать уникальный compose project:
+
+```bash
+docker compose -p family-prod \
+  --env-file family/.env.family \
+  -f family/docker-compose.family.yml \
+  -f family/docker-compose.family.prod.yml \
+  up --build -d
+```
+
+Проверить, что команда не затронула Erman AI:
+
+```bash
+docker compose -p erman-ai ps
+docker compose -p family-prod ps
+```
+
+### 7.4. Family migrations
+
+Migrations запускать отдельным one-shot job или exec только в `family-backend`:
+
+```bash
+docker compose -p family-prod \
+  --env-file family/.env.family \
+  -f family/docker-compose.family.yml \
+  -f family/docker-compose.family.prod.yml \
+  run --rm family-migrate
+```
+
+Запрещено запускать family migration через основной `backend` или основной `DATABASE_URL`.
+
+После migrations:
+
+```bash
+curl -fsS https://family.erman.ai/api/health
+```
+
+### 7.5. Import production data
+
+Импорт сначала выполнить в режиме read-only/dry-run. Затем:
+
+1. import legacy snapshot;
+2. сравнить counts;
+3. проверить media;
+4. проверить relationships;
+5. проверить locale data;
+6. только после approval включить read UI.
+
+Исходный статический атлас держать доступным как rollback/reference до завершения стабилизации.
+
+### 7.6. Nginx change
+
+Добавлять family routing отдельным конфигурационным фрагментом, не переписывая существующие locations без необходимости.
+
+Предпочтительно:
+
+```text
+server_name family.erman.ai;
+/api/     -> family-backend
+/         -> family-frontend
+/health   -> family-backend
+```
+
+Перед применением:
+
+```bash
+docker compose -p erman-ai exec nginx nginx -t
+```
+
+Затем reload, а не restart:
+
+```bash
+docker compose -p erman-ai exec nginx nginx -s reload
+```
+
+Проверить старый и новый домен сразу:
+
+```bash
+curl -fsS https://erman.ai/health
+curl -fsS https://erman.ai/dashboard
+curl -fsS https://family.erman.ai/health
+curl -fsS https://family.erman.ai/
+```
+
+## 8. Последующие family deployments
+
+Family deploy не должен выполнять общий `scripts/deploy.sh`, если тот пересобирает весь Erman AI stack.
+
+Создать отдельный script, например:
+
+```text
+scripts/deploy-family.sh
+```
+
+Порядок:
+
+1. local tests;
+2. merge approved Family changes into the shared `main` branch;
+3. server `git fetch`/`git checkout main`/`git pull --ff-only origin main`;
+4. backup family DB and media metadata;
+5. `docker compose -p family-prod config`;
+6. build only family images;
+7. start/update family services;
+8. run family migrations;
+9. health checks;
+10. smoke tests;
+11. verify Erman AI health;
+12. retain previous images for rollback;
+13. prune only explicitly safe dangling images, never volumes.
+
+Примерный шаблон команд:
+
+```bash
+set -euo pipefail
+
+COMPOSE="docker compose -p family-prod --env-file /opt/erman-ai/family/.env.family -f family/docker-compose.family.yml -f family/docker-compose.family.prod.yml"
+
+git fetch origin
+git checkout main
+git pull --ff-only origin main
+
+/opt/erman-ai/scripts/backup-family.sh
+$COMPOSE config >/tmp/family-compose-config.txt
+$COMPOSE build family-backend family-frontend
+$COMPOSE up -d family-postgres family-backend family-frontend
+$COMPOSE run --rm family-migrate
+
+curl -fsS https://family.erman.ai/api/health
+curl -fsS https://erman.ai/health
+```
+
+Family frontend/backend всегда собираются из каталога `family/` внутри общего checkout `/opt/erman-ai`. Не создавать отдельный production Git repository или отдельный checkout для Family без отдельного архитектурного решения. Не делать `git reset --hard` в `/opt/erman-ai` во время family deployment: обновление должно выполняться через безопасный `git pull --ff-only` после проверки рабочей директории.
+
+## 9. Rollback
+
+### 9.1. Application rollback
+
+1. Остановить только family app containers или переключить на предыдущие image tags.
+2. Вернуть предыдущий release commit.
+3. Пересобрать/запустить только family frontend/backend.
+4. Проверить family health.
+5. Проверить Erman AI health.
+
+Не выполнять `docker compose down` без `-p family-prod`: это может остановить не тот stack.
+
+### 9.2. Migration rollback
+
+Goose down запускать только если migration явно обратима и проверена на backup copy. Для destructive migration предпочтительнее:
+
+1. остановить family writes;
+2. восстановить family DB snapshot в новую временную DB;
+3. проверить;
+4. переключить connection только после approval.
+
+Не откатывать основную `erman_ai` DB из-за ошибки family.
+
+### 9.3. Nginx rollback
+
+1. Восстановить предыдущий Nginx config backup.
+2. Выполнить `nginx -t`.
+3. Выполнить reload.
+4. Проверить `erman.ai/health`.
+5. Family DNS можно временно направить на maintenance response, не ломая основной домен.
+
+## 10. Backups и restore
+
+Family backup обязан включать:
+
+1. family PostgreSQL dump;
+2. media volume/files;
+3. import manifests;
+4. family env/secret recovery metadata в защищённом хранилище, но не в git;
+5. текущий release commit/image tag.
+
+Retention минимум 30 дней, как у Erman AI, желательно:
+
+- daily — 30 дней;
+- weekly — 12 недель;
+- monthly — 12 месяцев.
+
+Не считать backup валидным без restore test.
+
+Минимум раз в месяц:
+
+1. поднять временную `family-restore-test` DB;
+2. восстановить dump;
+3. восстановить media;
+4. запустить family backend against restored DB;
+5. проверить counts и несколько файлов;
+6. записать результат restore test;
+7. удалить только временные resources.
+
+## 11. Monitoring и alerts
+
+Проверять независимо:
+
+```text
+https://erman.ai/health
+https://family.erman.ai/api/health
+https://family.erman.ai/
+```
+
+Family alerts:
+
+- backend unhealthy;
+- frontend unavailable;
+- family DB unavailable;
+- migration failure;
+- media volume low disk;
+- repeated 401/403/SSO failures;
+- backup failure;
+- restore test failure.
+
+Нагрузка family не должна скрывать ошибки Erman AI в общих логах. Использовать отдельные container names и log labels.
+
+## 12. Критерии приёмки MVP
+
+### Data
+
+- все 114 legacy nodes импортированы или имеют документированное исключение;
+- все 198 legacy edges проверены;
+- scans/media открываются согласно access rules;
+- importer повторяемый и идемпотентный;
+- исходные гипотезы и proof labels сохранены.
+
+### Product
+
+- 3D map работает;
+- 2D tree работает;
+- chrono globe/timeline работает;
+- search/filter/dossier/lightbox работают;
+- family admin редактирует people/facts/media/relationships;
+- invitations и roles работают;
+- audit log фиксирует изменения;
+- private/restricted content не попадает неавторизованному пользователю.
+
+### Auth
+
+- вход из Erman AI через SSO handoff;
+- expired code отклоняется;
+- повторное использование code отклоняется;
+- пользователь без membership не видит family data;
+- family admin не получает global superadmin rights;
+- logout family не ломает сессию Erman AI.
+
+### i18n
+
+- Family UI полностью работает на English;
+- RU переключатель работает;
+- locale сохраняется;
+- family default English не меняет default locale Erman AI;
+- все UI-строки имеют keys;
+- отсутствующий перевод использует предсказуемый fallback.
+
+### Operations
+
+- family deploy не пересобирает основной stack;
+- family migrations не используют main DB URL;
+- rollback проверен;
+- backup и restore проверены;
+- после deploy проходят оба health check: Erman AI и Family Atlas.
+
+## 13. Абсолютные запреты
+
+1. Не менять текущий `erman.ai` default locale с `ru` на `en` ради family.
+2. Не добавлять family migrations в основной production migration pipeline без отдельного решения.
+3. Не использовать общий `docker compose down` для family operations.
+4. Не публиковать family PostgreSQL наружу.
+5. Не хранить family secrets в git.
+6. Не выдавать private media прямыми публичными URL.
+7. Не полагаться на frontend-only role checks.
+8. Не менять существующую auth cookie domain без security review.
+9. Не делать `git reset --hard` в production checkout без explicit release procedure.
+10. Не удалять legacy `FAMILY` snapshot до подтверждённого restore и visual parity.
+11. Не выполнять cleanup volumes/image prune, если не доказано, что resource принадлежит family stack.
+12. Не считать deployment завершённым без проверки и `erman.ai`, и `family.erman.ai`.
+
+## 14. Порядок ближайших implementation tasks
+
+1. Создать и принять family data model document.
+2. Создать family compose skeleton и отдельные health endpoints.
+3. Создать import intermediate JSON и validation report.
+4. Создать family PostgreSQL migrations.
+5. Выполнить staging import.
+6. Создать SSO handoff contract и security tests.
+7. Создать typed family API.
+8. Создать API adapter для legacy 3D/2D/chrono view models.
+9. Перенести English UI и `family.*` messages.
+10. Перенести визуальные режимы по одному.
+11. Создать family admin.
+12. Добавить media access/backup.
+13. Провести staging deployment.
+14. Провести restore test.
+15. Только после этого добавить DNS/SSL/Nginx production routing.
+16. Выполнить первый production family deployment.
+17. Проверить rollback.
+18. Включить приглашения членам семьи.

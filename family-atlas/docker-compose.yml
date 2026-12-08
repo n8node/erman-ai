@@ -1,0 +1,85 @@
+name: family-atlas
+
+services:
+  family-postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${FAMILY_POSTGRES_DB:-family_atlas}
+      POSTGRES_USER: ${FAMILY_POSTGRES_USER:-family_atlas}
+      POSTGRES_PASSWORD: ${FAMILY_POSTGRES_PASSWORD:-change_me_family_atlas}
+    volumes:
+      - family_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks: [family-internal]
+    restart: unless-stopped
+
+  family-migrations:
+    image: postgres:16-alpine
+    depends_on:
+      family-postgres:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: ${FAMILY_POSTGRES_PASSWORD:-change_me_family_atlas}
+    volumes:
+      - ./database/migrations:/migrations:ro
+    entrypoint: ["psql"]
+    command: >-
+      -h family-postgres -U ${FAMILY_POSTGRES_USER:-family_atlas}
+      -d ${FAMILY_POSTGRES_DB:-family_atlas}
+      -v ON_ERROR_STOP=1 -f /migrations/00001_family_atlas.sql
+    networks: [family-internal]
+    profiles: ["migration"]
+
+  family-importer:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment:
+      FAMILY_DATABASE_URL: postgres://${FAMILY_POSTGRES_USER:-family_atlas}:${FAMILY_POSTGRES_PASSWORD:-change_me_family_atlas}@family-postgres:5432/${FAMILY_POSTGRES_DB:-family_atlas}?sslmode=disable
+    volumes:
+      - ./import/normalized/legacy-snapshot.json:/import/legacy-snapshot.json:ro
+    depends_on:
+      family-postgres:
+        condition: service_healthy
+      family-migrations:
+        condition: service_completed_successfully
+    entrypoint: ["/usr/local/bin/family-importer"]
+    command: ["--snapshot", "/import/legacy-snapshot.json"]
+    networks: [family-internal]
+    profiles: ["import"]
+
+  family-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment:
+      PORT: "8080"
+      FAMILY_DATABASE_URL: postgres://${FAMILY_POSTGRES_USER:-family_atlas}:${FAMILY_POSTGRES_PASSWORD:-change_me_family_atlas}@family-postgres:5432/${FAMILY_POSTGRES_DB:-family_atlas}?sslmode=disable
+    depends_on:
+      family-postgres:
+        condition: service_healthy
+    networks: [family-internal]
+    restart: unless-stopped
+
+  family-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    environment:
+      FAMILY_API_URL: http://family-backend:8080
+    depends_on:
+      - family-backend
+    networks: [family-internal]
+    restart: unless-stopped
+
+networks:
+  family-internal:
+    name: family-atlas-internal
+    internal: true
+
+volumes:
+  family_postgres_data:
