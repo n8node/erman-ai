@@ -7,6 +7,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"time"
@@ -111,6 +112,23 @@ type mediaMetadata struct {
 	RequiresMembership bool    `json:"requiresMembership"`
 }
 
+func mediaFilePath(root, storageKey string) (string, error) {
+	root = filepath.Clean(strings.TrimSpace(root))
+	if root == "." || root == "" {
+		return "", errors.New("media root is not configured")
+	}
+	key := filepath.FromSlash(strings.TrimSpace(storageKey))
+	if key == "" || filepath.IsAbs(key) || filepath.VolumeName(key) != "" || strings.HasPrefix(key, string(filepath.Separator)) || strings.HasPrefix(key, "/") || strings.HasPrefix(key, "\\") {
+		return "", errors.New("invalid media storage key")
+	}
+	path := filepath.Clean(filepath.Join(root, key))
+	rel, err := filepath.Rel(root, path)
+	if err != nil || rel == ".." || strings.HasPrefix(rel, ".."+string(filepath.Separator)) {
+		return "", errors.New("media storage key escapes root")
+	}
+	return path, nil
+}
+
 func main() {
 	ctx := context.Background()
 	db, err := openDatabase(ctx, os.Getenv("FAMILY_DATABASE_URL"))
@@ -133,6 +151,7 @@ func main() {
 		r.Get("/migrations", service.migrations)
 		r.Get("/timeline", service.timeline)
 		r.With(service.requireMembership).Get("/media/{id}", service.protectedMedia)
+		r.With(service.requireMembership).Head("/media/{id}", service.protectedMedia)
 	})
 
 	port := os.Getenv("PORT")
@@ -305,11 +324,13 @@ func (a *app) protectedMedia(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	query := `SELECT id::text, legacy_id, media_category, mime_type, title, caption, visibility::text, requires_membership FROM family_media WHERE deleted_at IS NULL AND (id::text = $1 OR legacy_id = $1) LIMIT 1`
+	query := `SELECT id::text, legacy_id, storage_key, media_category, mime_type, title, caption, visibility::text, requires_membership FROM family_media WHERE deleted_at IS NULL AND (id::text = $1 OR legacy_id = $1) LIMIT 1`
 	var item mediaMetadata
+	var storageKey string
 	err := a.db.QueryRow(r.Context(), query, chi.URLParam(r, "id")).Scan(
 		&item.ID,
 		&item.LegacyID,
+		&storageKey,
 		&item.MediaCategory,
 		&item.MimeType,
 		&item.Title,
@@ -326,9 +347,44 @@ func (a *app) protectedMedia(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Do not expose storage_key or construct a public file URL here. Binary
-	// delivery will be added only after a private storage adapter is configured.
-	writeJSON(w, http.StatusOK, item)
+	root := strings.TrimSpace(os.Getenv("FAMILY_MEDIA_ROOT"))
+	path, err := mediaFilePath(root, storageKey)
+	if err != nil {
+		writeJSON(w, http.StatusServiceUnavailable, map[string]string{"error": "private_media_storage_not_configured"})
+		return
+	}
+	info, err := os.Stat(path)
+	if err != nil || info.IsDir() {
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": "media_file_not_found"})
+		return
+	}
+	resolvedRoot, rootErr := filepath.EvalSymlinks(root)
+	resolvedPath, pathErr := filepath.EvalSymlinks(path)
+	if rootErr != nil || pathErr != nil {
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": "media_file_not_found"})
+		return
+	}
+	if _, err := mediaFilePath(resolvedRoot, strings.TrimPrefix(resolvedPath, resolvedRoot+string(filepath.Separator))); err != nil {
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": "media_file_not_found"})
+		return
+	}
+
+	contentType := "application/octet-stream"
+	if item.MimeType != nil && strings.TrimSpace(*item.MimeType) != "" {
+		contentType = *item.MimeType
+	} else if file, openErr := os.Open(path); openErr == nil {
+		var header [512]byte
+		n, readErr := file.Read(header[:])
+		file.Close()
+		if readErr == nil || n > 0 {
+			contentType = http.DetectContentType(header[:n])
+		}
+	}
+	w.Header().Set("Content-Type", contentType)
+	w.Header().Set("Content-Disposition", `inline; filename="`+filepath.Base(path)+`"`)
+	w.Header().Set("X-Content-Type-Options", "nosniff")
+	w.Header().Set("Cache-Control", "private, no-store")
+	http.ServeFile(w, r, path)
 }
 
 func (a *app) requireMembership(next http.Handler) http.Handler {

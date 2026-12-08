@@ -34,8 +34,8 @@ only and must never be exposed as `NEXT_PUBLIC_*` variables.
 
 - [~] SSO handoff through `erman.ai` (issuer, PKCE callback, server-side exchange and host-only cookie are ready; membership provisioning and DB integration tests remain)
 - [x] `family_memberships` middleware for protected routes
-- [~] Authorized Family media delivery (membership-protected metadata endpoint is ready; binary delivery remains pending)
-- [ ] Signed URLs/private media storage
+- [x] Authorized Family media delivery (membership-protected binary endpoint with root and symlink checks)
+- [~] Signed URLs/private media storage (private named volume is configured; volume population and signed object URLs remain)
 - [~] Migrations/timeline API (read-only public endpoints are available; full API remains)
 - [ ] Real Three.js scene from legacy `FAMILY/app.js`
 - [ ] Real 2D tree and globe
@@ -77,6 +77,12 @@ docker compose -p family-atlas -f $compose up -d family-backend family-frontend
 
 The importer mounts only the approved normalized snapshot read-only. It does
 not mount `FAMILY/data.js`, legacy assets, or the root Erman AI database.
+
+Private media files are not committed to Git. The backend mounts the
+`family_media_data` volume read-only at `/var/lib/family-media`; files must be
+populated separately using the normalized `storage_key` layout, for example
+`legacy/hillel_death/hillel_death_1934.jpg`. The public Nginx container must
+never mount this volume.
 
 For staging/production, create `family-atlas/.env` from `.env.example` and set
 a unique random database password. Never put the real `.env` in Git. The

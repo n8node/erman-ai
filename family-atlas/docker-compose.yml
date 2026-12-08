@@ -60,10 +60,13 @@ services:
       PORT: "8080"
       FAMILY_DATABASE_URL: postgres://${FAMILY_POSTGRES_USER:-family_atlas}:${FAMILY_POSTGRES_PASSWORD:-change_me_family_atlas}@family-postgres:5432/${FAMILY_POSTGRES_DB:-family_atlas}?sslmode=disable
       FAMILY_SESSION_SECRET: ${FAMILY_SESSION_SECRET:?FAMILY_SESSION_SECRET must be set}
+      FAMILY_MEDIA_ROOT: /var/lib/family-media
     depends_on:
       family-postgres:
         condition: service_healthy
     networks: [family-internal]
+    volumes:
+      - family_media_data:/var/lib/family-media:ro
     restart: unless-stopped
 
   family-frontend:
@@ -90,3 +93,4 @@ networks:
 
 volumes:
   family_postgres_data:
+  family_media_data:

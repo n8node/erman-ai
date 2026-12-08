@@ -1,11 +1,35 @@
 package main
 
 import (
+	"path/filepath"
 	"testing"
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
 )
+
+func TestMediaFilePath(t *testing.T) {
+	root := filepath.Join(t.TempDir(), "media")
+	tests := []struct {
+		name string
+		key  string
+		want bool
+	}{
+		{name: "nested key", key: "legacy/scan/photo.jpg", want: true},
+		{name: "parent traversal", key: "../secret.txt", want: false},
+		{name: "nested traversal", key: "legacy/../../secret.txt", want: false},
+		{name: "absolute path", key: filepath.Join(string(filepath.Separator), "secret.txt"), want: false},
+		{name: "empty key", key: "", want: false},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			_, err := mediaFilePath(root, tt.key)
+			if (err == nil) != tt.want {
+				t.Fatalf("mediaFilePath(%q) error=%v, want allowed=%t", tt.key, err, tt.want)
+			}
+		})
+	}
+}
 
 func TestBearerToken(t *testing.T) {
 	tests := []struct {
