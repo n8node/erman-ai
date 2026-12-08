@@ -56,6 +56,33 @@ type fact struct {
 	SourceURL   *string `json:"sourceUrl"`
 }
 
+type migrationStop struct {
+	Year int    `json:"year"`
+	City string `json:"city"`
+	Note string `json:"note,omitempty"`
+}
+
+type migrationTimeline struct {
+	ID        string          `json:"id"`
+	LegacyID  string          `json:"legacyId"`
+	PersonID  string          `json:"personId"`
+	BirthYear *int            `json:"birthYear,omitempty"`
+	DeathYear *int            `json:"deathYear,omitempty"`
+	Stops     []migrationStop `json:"stops"`
+}
+
+type timelineEvent struct {
+	ID          string  `json:"id"`
+	LegacyID    string  `json:"legacyId"`
+	EventYear   *int    `json:"eventYear,omitempty"`
+	EventDate   *string `json:"eventDate,omitempty"`
+	Title       string  `json:"title"`
+	Description *string `json:"description,omitempty"`
+	City        *string `json:"city,omitempty"`
+	Proof       string  `json:"proof"`
+	SortOrder   int     `json:"sortOrder"`
+}
+
 func main() {
 	ctx := context.Background()
 	db, err := openDatabase(ctx, os.Getenv("FAMILY_DATABASE_URL"))
@@ -74,8 +101,8 @@ func main() {
 		r.Get("/people/{id}", service.person)
 		r.Get("/relationships", service.relationships)
 		r.Get("/facts", service.facts)
-		r.Get("/migrations", service.notImplemented)
-		r.Get("/timeline", service.notImplemented)
+		r.Get("/migrations", service.migrations)
+		r.Get("/timeline", service.timeline)
 		r.Get("/media/{id}", service.protectedMedia)
 	})
 
@@ -245,6 +272,118 @@ func (a *app) protectedMedia(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, http.StatusForbidden, map[string]string{"error": "membership_check_not_configured", "id": chi.URLParam(r, "id")})
+}
+
+func (a *app) migrations(w http.ResponseWriter, r *http.Request) {
+	if a.db == nil {
+		writeJSON(w, http.StatusServiceUnavailable, map[string]string{"error": "database_not_configured"})
+		return
+	}
+
+	personFilter := r.URL.Query().Get("person")
+	cityFilter := r.URL.Query().Get("city")
+	limit := queryLimit(r, 100)
+	query := `
+		SELECT t.id, t.legacy_id, t.person_id::text, t.birth_year, t.death_year,
+		       s.year, c.name, s.note
+		FROM family_migration_timelines t
+		JOIN family_people p ON p.id = t.person_id AND p.deleted_at IS NULL
+		LEFT JOIN family_migration_stops s ON s.timeline_id = t.id
+		LEFT JOIN family_cities c ON c.id = s.city_id
+		WHERE t.visibility = 'public'
+		  AND ($1 = '' OR t.person_id::text = $1 OR p.legacy_id = $1)
+		  AND ($2 = '' OR c.legacy_id = $2 OR c.name ILIKE '%' || $2 || '%')
+		ORDER BY t.birth_year NULLS LAST, t.legacy_id, s.year NULLS LAST
+		LIMIT $3`
+	rows, err := a.db.Query(r.Context(), query, personFilter, cityFilter, limit)
+	if err != nil {
+		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "migrations_query_failed"})
+		return
+	}
+	defer rows.Close()
+
+	items := make([]migrationTimeline, 0)
+	indexes := make(map[string]int)
+	for rows.Next() {
+		var item migrationTimeline
+		var stopYear *int
+		var stopCity, stopNote *string
+		if err := rows.Scan(&item.ID, &item.LegacyID, &item.PersonID, &item.BirthYear, &item.DeathYear, &stopYear, &stopCity, &stopNote); err != nil {
+			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "migrations_scan_failed"})
+			return
+		}
+		index, exists := indexes[item.ID]
+		if !exists {
+			index = len(items)
+			indexes[item.ID] = index
+			item.Stops = make([]migrationStop, 0)
+			items = append(items, item)
+		}
+		if stopYear != nil && stopCity != nil {
+			items[index].Stops = append(items[index].Stops, migrationStop{Year: *stopYear, City: *stopCity, Note: stringValue(stopNote)})
+		}
+	}
+	if err := rows.Err(); err != nil {
+		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "migrations_scan_failed"})
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"items": items, "limit": limit})
+}
+
+func (a *app) timeline(w http.ResponseWriter, r *http.Request) {
+	if a.db == nil {
+		writeJSON(w, http.StatusServiceUnavailable, map[string]string{"error": "database_not_configured"})
+		return
+	}
+	from, to := r.URL.Query().Get("from"), r.URL.Query().Get("to")
+	limit := queryLimit(r, 200)
+	query := `
+		SELECT e.id, e.legacy_id, e.event_year, e.event_date::text, e.title,
+		       e.description, c.name, e.proof::text, e.sort_order
+		FROM family_timeline_events e
+		LEFT JOIN family_cities c ON c.id = e.city_id
+		WHERE e.visibility = 'public'
+		  AND ($1 = '' OR COALESCE(e.event_year, EXTRACT(YEAR FROM e.event_date)::integer) >= $1::integer)
+		  AND ($2 = '' OR COALESCE(e.event_year, EXTRACT(YEAR FROM e.event_date)::integer) <= $2::integer)
+		ORDER BY COALESCE(e.event_year, EXTRACT(YEAR FROM e.event_date)::integer) NULLS LAST, e.sort_order, e.legacy_id
+		LIMIT $3`
+	rows, err := a.db.Query(r.Context(), query, from, to, limit)
+	if err != nil {
+		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "timeline_query_failed"})
+		return
+	}
+	defer rows.Close()
+	items := make([]timelineEvent, 0)
+	for rows.Next() {
+		var item timelineEvent
+		if err := rows.Scan(&item.ID, &item.LegacyID, &item.EventYear, &item.EventDate, &item.Title, &item.Description, &item.City, &item.Proof, &item.SortOrder); err != nil {
+			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "timeline_scan_failed"})
+			return
+		}
+		items = append(items, item)
+	}
+	if err := rows.Err(); err != nil {
+		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "timeline_scan_failed"})
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"items": items, "limit": limit})
+}
+
+func queryLimit(r *http.Request, fallback int) int {
+	limit := fallback
+	if raw := r.URL.Query().Get("limit"); raw != "" {
+		if parsed, err := strconv.Atoi(raw); err == nil && parsed > 0 && parsed <= 500 {
+			limit = parsed
+		}
+	}
+	return limit
+}
+
+func stringValue(value *string) string {
+	if value == nil {
+		return ""
+	}
+	return *value
 }
 
 func (a *app) notImplemented(w http.ResponseWriter, _ *http.Request) {

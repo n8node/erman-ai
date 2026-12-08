@@ -50,6 +50,45 @@ a unique random database password. Never put the real `.env` in Git. The
 Compose fallback password exists only to make an isolated local demo easy and
 must not be used on a server.
 
+## Production Nginx integration
+
+Production uses the existing Erman AI Nginx as the only public entry point.
+The Nginx container must be attached to the external Docker network
+`family-atlas-internal` so it can proxy to the private Family frontend.
+
+On the server, keep `/opt/erman-ai/docker-compose.family.yml` with this
+override:
+
+```yaml
+services:
+  nginx:
+    networks:
+      - default
+      - family-atlas-internal
+
+networks:
+  family-atlas-internal:
+    external: true
+    name: family-atlas-internal
+```
+
+Every production Compose command that creates or recreates Nginx must include
+both Compose files:
+
+```bash
+cd /opt/erman-ai
+docker compose -f docker-compose.yml -f docker-compose.family.yml up -d --build nginx
+docker compose -f docker-compose.yml -f docker-compose.family.yml exec nginx nginx -t
+docker compose -f docker-compose.yml -f docker-compose.family.yml exec nginx nginx -s reload
+```
+
+Do not run `docker compose up ...` or
+`docker compose -f docker-compose.yml ...` alone after Family integration.
+Without the override, a recreated Nginx container loses access to
+`family-atlas-internal` and `family.erman.ai` stops working. HTTPS for
+`family.erman.ai` also requires a certificate whose SAN includes that hostname;
+the `erman.ai` certificate must not be reused unless it explicitly includes it.
+
 ## Git and deployment boundary
 
 Commit only the Family implementation, its documentation/rules, and the

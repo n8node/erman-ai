@@ -325,6 +325,47 @@ family/
 
 Результат: family stack запускается локально и на staging без изменения работающих контейнеров Erman AI.
 
+### 1.4. Обязательный production override для общего Nginx
+
+Если Family Atlas подключён к production Nginx Erman AI через внешнюю Docker-сеть
+`family-atlas-internal`, все команды Compose, которые создают, пересоздают,
+обновляют или выполняют команды внутри `nginx`, должны использовать оба файла:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.family.yml ...
+```
+
+На сервере `/opt/erman-ai/docker-compose.family.yml` должен содержать override
+для подключения `nginx` к уже существующей внешней сети:
+
+```yaml
+services:
+  nginx:
+    networks:
+      - default
+      - family-atlas-internal
+
+networks:
+  family-atlas-internal:
+    external: true
+    name: family-atlas-internal
+```
+
+Обязательные примеры:
+
+```bash
+cd /opt/erman-ai
+docker compose -f docker-compose.yml -f docker-compose.family.yml up -d --build nginx
+docker compose -f docker-compose.yml -f docker-compose.family.yml exec nginx nginx -t
+docker compose -f docker-compose.yml -f docker-compose.family.yml exec nginx nginx -s reload
+```
+
+Запрещено после подключения Family запускать для production Nginx только
+`docker compose up ...` или `docker compose -f docker-compose.yml ...` без
+`-f docker-compose.family.yml`: при пересоздании контейнера будет потеряно
+подключение к `family-atlas-internal`, и `family.erman.ai` перестанет работать.
+Перед деплоем необходимо проверить наличие override-файла и внешней сети.
+
 ### Фаза 2 — модель данных и независимая база
 
 Минимальные таблицы:
