@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 
-type ScenePerson = { id: string; label: string; generation?: number; size?: number; color?: number };
+type ScenePerson = { id: string; label: string; generation?: number; branch?: string; size?: number; color?: number };
 type SceneEdge = { sourcePersonId: string; targetPersonId: string; type: string };
 
 export default function AtlasScene({ people, edges, selectedId, onSelect }: { people: ScenePerson[]; edges: SceneEdge[]; selectedId?: string; onSelect: (id: string) => void }) {
@@ -12,7 +12,33 @@ export default function AtlasScene({ people, edges, selectedId, onSelect }: { pe
     const grouped = new Map<number, ScenePerson[]>();
     people.forEach((person) => { const generation = person.generation ?? 0; grouped.set(generation, [...(grouped.get(generation) || []), person]); });
     const positions = new Map<string, THREE.Vector3>();
-    grouped.forEach((items, generation) => { const width = Math.max(items.length - 1, 1); items.forEach((person, index) => positions.set(person.id, new THREE.Vector3((index - width / 2) * 2.1, (3 - generation) * 2.2, (index % 3 - 1) * 0.65))); });
+    const branchOrder = new Map<string, number>();
+    [...new Set(people.map((person) => person.branch || "family"))].sort().forEach((branch, index) => branchOrder.set(branch, index));
+    grouped.forEach((items, generation) => {
+      const byBranch = new Map<string, ScenePerson[]>();
+      items.forEach((person) => { const branch = person.branch || "family"; byBranch.set(branch, [...(byBranch.get(branch) || []), person]); });
+      const branches = [...byBranch.entries()].sort((a, b) => (branchOrder.get(a[0]) || 0) - (branchOrder.get(b[0]) || 0));
+      let cursor = -(items.length * 1.35) / 2;
+      branches.forEach(([, branchPeople]) => {
+        branchPeople.forEach((person, index) => positions.set(person.id, new THREE.Vector3(cursor + index * 1.35, (3 - generation) * 3.1, (index % 2) * 0.7)));
+        cursor += branchPeople.length * 1.35 + 1.8;
+      });
+    });
+    for (let iteration = 0; iteration < 12; iteration += 1) {
+      people.forEach((person) => {
+        const point = positions.get(person.id);
+        if (!point) return;
+        people.forEach((other) => {
+          if (person.id === other.id || person.generation !== other.generation) return;
+          const otherPoint = positions.get(other.id);
+          if (!otherPoint) return;
+          const dx = point.x - otherPoint.x;
+          const dz = point.z - otherPoint.z;
+          const distance = Math.max(Math.hypot(dx, dz), 0.1);
+          if (distance < 1.65) { point.x += (dx / distance) * 0.045; point.z += (dz / distance) * 0.02; }
+        });
+      });
+    }
     return positions;
   }, [people]);
 
@@ -22,7 +48,7 @@ export default function AtlasScene({ people, edges, selectedId, onSelect }: { pe
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x090d15);
     const camera = new THREE.PerspectiveCamera(45, root.clientWidth / Math.max(root.clientHeight, 1), 0.1, 1000);
-    camera.position.set(0, 1, 28);
+    camera.position.set(0, 0, 34);
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(root.clientWidth, root.clientHeight);
@@ -46,10 +72,10 @@ export default function AtlasScene({ people, edges, selectedId, onSelect }: { pe
       nodes.push(mesh);
     }
     const linePositions: number[] = [];
-    edges.forEach((edge) => { const source = layout.get(edge.sourcePersonId); const target = layout.get(edge.targetPersonId); if (source && target) linePositions.push(source.x, source.y, source.z, target.x, target.y, target.z); });
+    edges.forEach((edge) => { const source = layout.get(edge.sourcePersonId); const target = layout.get(edge.targetPersonId); if (!source || !target) return; const midpoint = source.clone().lerp(target, 0.5); midpoint.y = target.y; linePositions.push(source.x, source.y, source.z, midpoint.x, midpoint.y, midpoint.z, midpoint.x, midpoint.y, midpoint.z, target.x, target.y, target.z); });
     const lineGeometry = new THREE.BufferGeometry();
     lineGeometry.setAttribute("position", new THREE.Float32BufferAttribute(linePositions, 3));
-    group.add(new THREE.LineSegments(lineGeometry, new THREE.LineBasicMaterial({ color: 0x6da8b8, transparent: true, opacity: 0.62 })));
+    group.add(new THREE.LineSegments(lineGeometry, new THREE.LineBasicMaterial({ color: 0x5b9aa6, transparent: true, opacity: 0.3 })));
     const rings = [2.2, 4.2, 6.2].map((radius) => {
       const ring = new THREE.Mesh(new THREE.RingGeometry(radius - 0.004, radius, 96), new THREE.MeshBasicMaterial({ color: 0x6a7a8b, transparent: true, opacity: 0.35, side: THREE.DoubleSide }));
       ring.rotation.x = Math.PI / 2;
@@ -61,11 +87,15 @@ export default function AtlasScene({ people, edges, selectedId, onSelect }: { pe
     const onPointerDown = (event: PointerEvent) => { dragging = true; lastX = event.clientX; root.setPointerCapture(event.pointerId); };
     const onPointerUp = () => { dragging = false; };
     const onPointerMove = (event: PointerEvent) => { if (dragging) group.rotation.y += (event.clientX - lastX) * 0.006; lastX = event.clientX; };
-    const onWheel = (event: WheelEvent) => { camera.position.z = THREE.MathUtils.clamp(camera.position.z + event.deltaY * 0.01, 5, 24); };
+    const onWheel = (event: WheelEvent) => { camera.position.z = THREE.MathUtils.clamp(camera.position.z + event.deltaY * 0.01, 12, 80); };
     const onClick = (event: MouseEvent) => { if (dragging) return; const rect = renderer.domElement.getBoundingClientRect(); pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1; pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1; raycaster.setFromCamera(pointer, camera); const hit = raycaster.intersectObjects(nodes)[0]; if (hit?.object.userData.personId) onSelect(hit.object.userData.personId); };
     root.addEventListener("pointerdown", onPointerDown); root.addEventListener("pointerup", onPointerUp); root.addEventListener("pointermove", onPointerMove); root.addEventListener("wheel", onWheel, { passive: true }); root.addEventListener("click", onClick);
     const resize = () => { camera.aspect = root.clientWidth / Math.max(root.clientHeight, 1); camera.updateProjectionMatrix(); renderer.setSize(root.clientWidth, root.clientHeight); };
     window.addEventListener("resize", resize);
+    const bounds = new THREE.Box3().setFromObject(group);
+    group.position.sub(bounds.getCenter(new THREE.Vector3()));
+    const graphSize = bounds.getSize(new THREE.Vector3());
+    camera.position.z = THREE.MathUtils.clamp(Math.max(graphSize.x, graphSize.y) * 1.15, 24, 58);
     let frame = 0;
     const animate = () => { frame = requestAnimationFrame(animate); rings.forEach((ring, index) => { ring.rotation.z += 0.0008 * (index + 1); }); renderer.render(scene, camera); };
     animate();

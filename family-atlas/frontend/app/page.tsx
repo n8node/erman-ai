@@ -91,6 +91,7 @@ export default function FamilyAtlasPage() {
     id: person.id,
     label: person.name || person.shortName || person.legacyId,
     generation: person.generation,
+    branch: person.branch,
     size: person.size,
     color: index % 3 === 0 ? 0xdcb45a : 0x8ca8b8,
   }));
