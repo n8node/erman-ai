@@ -1,12 +1,20 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 
-type ScenePerson = { id: string; label: string; x: number; y: number; z: number; color?: number };
+type ScenePerson = { id: string; label: string; generation?: number; size?: number; color?: number };
+type SceneEdge = { sourcePersonId: string; targetPersonId: string; type: string };
 
-export default function AtlasScene({ people, onSelect }: { people: ScenePerson[]; onSelect: (id: string) => void }) {
+export default function AtlasScene({ people, edges, selectedId, onSelect }: { people: ScenePerson[]; edges: SceneEdge[]; selectedId?: string; onSelect: (id: string) => void }) {
   const host = useRef<HTMLDivElement>(null);
+  const layout = useMemo(() => {
+    const grouped = new Map<number, ScenePerson[]>();
+    people.forEach((person) => { const generation = person.generation ?? 0; grouped.set(generation, [...(grouped.get(generation) || []), person]); });
+    const positions = new Map<string, THREE.Vector3>();
+    grouped.forEach((items, generation) => { const width = Math.max(items.length - 1, 1); items.forEach((person, index) => positions.set(person.id, new THREE.Vector3((index - width / 2) * 2.1, (3 - generation) * 2.2, (index % 3 - 1) * 0.65))); });
+    return positions;
+  }, [people]);
 
   useEffect(() => {
     if (!host.current) return;
@@ -14,7 +22,7 @@ export default function AtlasScene({ people, onSelect }: { people: ScenePerson[]
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x090d15);
     const camera = new THREE.PerspectiveCamera(45, root.clientWidth / Math.max(root.clientHeight, 1), 0.1, 1000);
-    camera.position.set(0, 2, 13);
+    camera.position.set(0, 1, 28);
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(root.clientWidth, root.clientHeight);
@@ -28,14 +36,20 @@ export default function AtlasScene({ people, onSelect }: { people: ScenePerson[]
     const nodes: THREE.Object3D[] = [];
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
-    const geometry = new THREE.SphereGeometry(0.55, 32, 20);
     for (const person of people) {
-      const mesh = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: person.color || 0xdcb45a, metalness: 0.25, roughness: 0.4 }));
-      mesh.position.set(person.x, person.y, person.z);
+      const position = layout.get(person.id);
+      if (!position) continue;
+      const mesh = new THREE.Mesh(new THREE.SphereGeometry(Math.max(0.3, Math.min(0.72, (person.size || 1) * 0.28)), 24, 16), new THREE.MeshStandardMaterial({ color: person.color || (person.generation || 0) % 3 === 0 ? 0xdcb45a : 0x8ca8b8, metalness: 0.2, roughness: 0.38, emissive: person.id === selectedId ? 0x9d661e : 0x000000, emissiveIntensity: person.id === selectedId ? 1.1 : 0 }));
+      mesh.position.copy(position);
       mesh.userData.personId = person.id;
       group.add(mesh);
       nodes.push(mesh);
     }
+    const linePositions: number[] = [];
+    edges.forEach((edge) => { const source = layout.get(edge.sourcePersonId); const target = layout.get(edge.targetPersonId); if (source && target) linePositions.push(source.x, source.y, source.z, target.x, target.y, target.z); });
+    const lineGeometry = new THREE.BufferGeometry();
+    lineGeometry.setAttribute("position", new THREE.Float32BufferAttribute(linePositions, 3));
+    group.add(new THREE.LineSegments(lineGeometry, new THREE.LineBasicMaterial({ color: 0x6da8b8, transparent: true, opacity: 0.62 })));
     const rings = [2.2, 4.2, 6.2].map((radius) => {
       const ring = new THREE.Mesh(new THREE.RingGeometry(radius - 0.004, radius, 96), new THREE.MeshBasicMaterial({ color: 0x6a7a8b, transparent: true, opacity: 0.35, side: THREE.DoubleSide }));
       ring.rotation.x = Math.PI / 2;
@@ -55,8 +69,8 @@ export default function AtlasScene({ people, onSelect }: { people: ScenePerson[]
     let frame = 0;
     const animate = () => { frame = requestAnimationFrame(animate); rings.forEach((ring, index) => { ring.rotation.z += 0.0008 * (index + 1); }); renderer.render(scene, camera); };
     animate();
-    return () => { cancelAnimationFrame(frame); window.removeEventListener("resize", resize); root.removeEventListener("pointerdown", onPointerDown); root.removeEventListener("pointerup", onPointerUp); root.removeEventListener("pointermove", onPointerMove); root.removeEventListener("wheel", onWheel); root.removeEventListener("click", onClick); renderer.dispose(); geometry.dispose(); root.replaceChildren(); };
-  }, [people, onSelect]);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("resize", resize); root.removeEventListener("pointerdown", onPointerDown); root.removeEventListener("pointerup", onPointerUp); root.removeEventListener("pointermove", onPointerMove); root.removeEventListener("wheel", onWheel); root.removeEventListener("click", onClick); renderer.dispose(); lineGeometry.dispose(); root.replaceChildren(); };
+  }, [edges, layout, people, selectedId, onSelect]);
 
   return <div ref={host} style={{ position: "absolute", inset: 0 }} aria-label="Three.js Family Atlas scene" />;
 }
