@@ -10,7 +10,8 @@ export async function GET(request: NextRequest) {
   const verifier = store.get("family_sso_verifier")?.value;
   const clientId = process.env.FAMILY_SSO_CLIENT_ID;
   const clientSecret = process.env.FAMILY_SSO_CLIENT_SECRET;
-  const redirectUri = process.env.FAMILY_SSO_REDIRECT_URI || new URL("/auth/callback", request.url).toString();
+  const publicUrl = process.env.FAMILY_PUBLIC_URL || "https://family.erman.ai";
+  const redirectUri = process.env.FAMILY_SSO_REDIRECT_URI || new URL("/auth/callback", publicUrl).toString();
   const tokenUrl = process.env.FAMILY_SSO_TOKEN_URL || "https://erman.ai/api/v1/family/sso/token";
 
   if (!code || !state || !expectedState || state !== expectedState || !verifier || !clientId || !clientSecret) {
@@ -43,7 +44,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "family_sso_token_missing" }, { status: 502 });
   }
 
-  const result = NextResponse.redirect(new URL("/", request.url));
+  const result = NextResponse.redirect(new URL("/", publicUrl));
   result.cookies.set("family_session", payload.access_token, {
     httpOnly: true,
     secure: true,

@@ -12,7 +12,8 @@ const cookieOptions = {
 
 export async function GET(request: Request) {
   const clientId = process.env.FAMILY_SSO_CLIENT_ID;
-  const redirectUri = process.env.FAMILY_SSO_REDIRECT_URI || new URL("/auth/callback", request.url).toString();
+  const publicUrl = process.env.FAMILY_PUBLIC_URL || "https://family.erman.ai";
+  const redirectUri = process.env.FAMILY_SSO_REDIRECT_URI || new URL("/auth/callback", publicUrl).toString();
   const authorizeUrl = process.env.FAMILY_SSO_AUTHORIZE_URL || "https://erman.ai/api/v1/family/sso/authorize";
   if (!clientId || !redirectUri) {
     return NextResponse.json({ error: "family_sso_not_configured" }, { status: 503 });

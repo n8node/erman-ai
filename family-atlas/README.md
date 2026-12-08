@@ -22,6 +22,7 @@ FAMILY_SSO_CLIENT_ID=family-atlas
 FAMILY_SSO_CLIENT_SECRET=<same value as Erman AI>
 FAMILY_SSO_REDIRECT_URI=https://family.erman.ai/auth/callback
 FAMILY_SESSION_SECRET=<same value as Erman FAMILY_SSO_SHARED_SECRET>
+FAMILY_PUBLIC_URL=https://family.erman.ai
 ```
 
 The browser only receives a host-only, HttpOnly `family_session` cookie. The
