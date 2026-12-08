@@ -21,11 +21,11 @@ type ApiResponse<T> = { items?: T[] };
 
 export default function FamilyAtlasPage() {
   const [view, setView] = useState(views[0]);
-  const [selected, setSelected] = useState("Самуил (Шмуль) Эрман");
+  const [selected, setSelected] = useState("");
   const [search, setSearch] = useState("");
   const [proofFilter, setProofFilter] = useState("all");
   const [activeTab, setActiveTab] = useState("facts");
-  const [dossierOpen, setDossierOpen] = useState(true);
+  const [dossierOpen, setDossierOpen] = useState(false);
   const [focusBranch, setFocusBranch] = useState(false);
   const [showLabels, setShowLabels] = useState(true);
   const [autoRotate, setAutoRotate] = useState(false);
