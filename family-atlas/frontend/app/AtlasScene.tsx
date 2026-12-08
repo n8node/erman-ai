@@ -2,105 +2,83 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { CSS2DObject, CSS2DRenderer } from "three/examples/jsm/renderers/CSS2DRenderer.js";
 
-type ScenePerson = { id: string; label: string; generation?: number; branch?: string; size?: number; color?: number };
-type SceneEdge = { sourcePersonId: string; targetPersonId: string; type: string };
+export type AtlasPerson = {
+  id: string; label: string; shortLabel?: string; generation?: number; branch?: string; usBranch?: string;
+  years?: string; place?: string; summary?: string; size?: number; color?: number; proof?: string;
+  position?: number[]; mediaCount?: number; country?: string; importance?: number;
+};
+export type AtlasEdge = { id?: string; sourcePersonId: string; targetPersonId: string; type: string; proof?: string; note?: string };
+export type AtlasSceneState = { showLabels: boolean; autoRotate: boolean; sideView: boolean; activeEdgeTypes: string[]; focusedIds?: string[] | null; hoveredId?: string | null };
+type Props = { people: AtlasPerson[]; edges: AtlasEdge[]; selectedId?: string; state: AtlasSceneState; onSelect: (id: string) => void; onHover: (id: string | null) => void; onEdgeHover: (edge: AtlasEdge | null) => void };
 
-export default function AtlasScene({ people, edges, selectedId, onSelect }: { people: ScenePerson[]; edges: SceneEdge[]; selectedId?: string; onSelect: (id: string) => void }) {
-  const host = useRef<HTMLDivElement>(null);
-  const layout = useMemo(() => {
-    const grouped = new Map<number, ScenePerson[]>();
-    people.forEach((person) => { const generation = person.generation ?? 0; grouped.set(generation, [...(grouped.get(generation) || []), person]); });
-    const positions = new Map<string, THREE.Vector3>();
-    const branchOrder = new Map<string, number>();
-    [...new Set(people.map((person) => person.branch || "family"))].sort().forEach((branch, index) => branchOrder.set(branch, index));
-    grouped.forEach((items, generation) => {
-      const byBranch = new Map<string, ScenePerson[]>();
-      items.forEach((person) => { const branch = person.branch || "family"; byBranch.set(branch, [...(byBranch.get(branch) || []), person]); });
-      const branches = [...byBranch.entries()].sort((a, b) => (branchOrder.get(a[0]) || 0) - (branchOrder.get(b[0]) || 0));
-      let cursor = -(items.length * 1.35) / 2;
-      branches.forEach(([, branchPeople]) => {
-        branchPeople.forEach((person, index) => positions.set(person.id, new THREE.Vector3(cursor + index * 1.35, (3 - generation) * 3.1, (index % 2) * 0.7)));
-        cursor += branchPeople.length * 1.35 + 1.8;
-      });
+const EDGE_COLORS: Record<string, number> = { parent: 0xe0b054, spouse: 0xe07864, sibling: 0x48b5b0, uncle: 0x5cc8ff, hypothesis: 0xb388ff };
+const BRANCH_COLORS = [0xe0b054, 0xf97316, 0x10b981, 0x06b6d4, 0xd946ef, 0xfb7185, 0x3b82f6, 0xa78bfa];
+const generationY = (generation = 0) => 24 - generation * 9;
+
+function hexCss(value: number) { return `#${value.toString(16).padStart(6, "0")}`; }
+function countryFlag(country?: string) { const key = (country || "").toLowerCase(); return key.includes("us") || key.includes("сша") ? "🇺🇸" : key.includes("ua") || key.includes("укра") ? "🇺🇦" : key.includes("il") || key.includes("изра") ? "🇮🇱" : "🇷🇺"; }
+
+function buildLayout(people: AtlasPerson[]) {
+  const positions = new Map<string, THREE.Vector3>();
+  const branchIndex = new Map<string, number>();
+  [...new Set(people.map((p) => p.branch || "erman"))].sort().forEach((branch, index) => branchIndex.set(branch, index));
+  const grouped = new Map<number, AtlasPerson[]>();
+  people.forEach((p) => grouped.set(p.generation ?? 0, [...(grouped.get(p.generation ?? 0) || []), p]));
+  grouped.forEach((items, generation) => {
+    const totalBranches = Math.max(branchIndex.size, 1);
+    items.forEach((person, index) => {
+      if (person.position && person.position.length >= 3) {
+        positions.set(person.id, new THREE.Vector3(person.position[0] * 2.55, person.position[1] * 1.55, person.position[2] * 2.25));
+        return;
+      }
+      const branch = branchIndex.get(person.branch || "erman") || 0;
+      const sameBranch = items.filter((item) => (item.branch || "erman") === (person.branch || "erman"));
+      const local = sameBranch.indexOf(person);
+      const band = (branch - (totalBranches - 1) / 2) * 15;
+      positions.set(person.id, new THREE.Vector3(band + (local - (sameBranch.length - 1) / 2) * 2.8, generationY(generation), (local % 3 - 1) * 2.2));
     });
-    for (let iteration = 0; iteration < 12; iteration += 1) {
-      people.forEach((person) => {
-        const point = positions.get(person.id);
-        if (!point) return;
-        people.forEach((other) => {
-          if (person.id === other.id || person.generation !== other.generation) return;
-          const otherPoint = positions.get(other.id);
-          if (!otherPoint) return;
-          const dx = point.x - otherPoint.x;
-          const dz = point.z - otherPoint.z;
-          const distance = Math.max(Math.hypot(dx, dz), 0.1);
-          if (distance < 1.65) { point.x += (dx / distance) * 0.045; point.z += (dz / distance) * 0.02; }
-        });
-      });
-    }
-    return positions;
-  }, [people]);
+  });
+  return positions;
+}
 
+export default function AtlasScene({ people, edges, selectedId, state, onSelect, onHover, onEdgeHover }: Props) {
+  const host = useRef<HTMLDivElement>(null);
+  const layout = useMemo(() => buildLayout(people), [people]);
   useEffect(() => {
     if (!host.current) return;
     const root = host.current;
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x090d15);
-    const camera = new THREE.PerspectiveCamera(45, root.clientWidth / Math.max(root.clientHeight, 1), 0.1, 1000);
-    camera.position.set(0, 0, 34);
+    scene.fog = new THREE.FogExp2(0x0b0e14, 0.0018);
+    const camera = new THREE.PerspectiveCamera(46, root.clientWidth / Math.max(root.clientHeight, 1), 0.1, 900);
+    const homePosition = new THREE.Vector3(4, 16, 228);
+    camera.position.copy(homePosition);
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(root.clientWidth, root.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setSize(root.clientWidth, root.clientHeight); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15; renderer.outputColorSpace = THREE.SRGBColorSpace;
     root.appendChild(renderer.domElement);
-    const group = new THREE.Group();
-    scene.add(group);
-    group.add(new THREE.AmbientLight(0xaec5d8, 2));
-    const light = new THREE.PointLight(0xffd36a, 35, 30);
-    light.position.set(2, 4, 8);
-    scene.add(light);
-    const nodes: THREE.Object3D[] = [];
-    const raycaster = new THREE.Raycaster();
-    const pointer = new THREE.Vector2();
-    for (const person of people) {
-      const position = layout.get(person.id);
-      if (!position) continue;
-      const mesh = new THREE.Mesh(new THREE.SphereGeometry(Math.max(0.3, Math.min(0.72, (person.size || 1) * 0.28)), 24, 16), new THREE.MeshStandardMaterial({ color: person.color || (person.generation || 0) % 3 === 0 ? 0xdcb45a : 0x8ca8b8, metalness: 0.2, roughness: 0.38, emissive: person.id === selectedId ? 0x9d661e : 0x000000, emissiveIntensity: person.id === selectedId ? 1.1 : 0 }));
-      mesh.position.copy(position);
-      mesh.userData.personId = person.id;
-      group.add(mesh);
-      nodes.push(mesh);
-    }
-    const linePositions: number[] = [];
-    edges.forEach((edge) => { const source = layout.get(edge.sourcePersonId); const target = layout.get(edge.targetPersonId); if (!source || !target) return; const midpoint = source.clone().lerp(target, 0.5); midpoint.y = target.y; linePositions.push(source.x, source.y, source.z, midpoint.x, midpoint.y, midpoint.z, midpoint.x, midpoint.y, midpoint.z, target.x, target.y, target.z); });
-    const lineGeometry = new THREE.BufferGeometry();
-    lineGeometry.setAttribute("position", new THREE.Float32BufferAttribute(linePositions, 3));
-    group.add(new THREE.LineSegments(lineGeometry, new THREE.LineBasicMaterial({ color: 0x5b9aa6, transparent: true, opacity: 0.3 })));
-    const rings = [2.2, 4.2, 6.2].map((radius) => {
-      const ring = new THREE.Mesh(new THREE.RingGeometry(radius - 0.004, radius, 96), new THREE.MeshBasicMaterial({ color: 0x6a7a8b, transparent: true, opacity: 0.35, side: THREE.DoubleSide }));
-      ring.rotation.x = Math.PI / 2;
-      group.add(ring);
-      return ring;
+    const labels = new CSS2DRenderer(); labels.setSize(root.clientWidth, root.clientHeight); labels.domElement.style.position = "absolute"; labels.domElement.style.inset = "0"; labels.domElement.style.pointerEvents = "none"; root.appendChild(labels.domElement);
+    const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true; controls.dampingFactor = 0.06; controls.minDistance = 6; controls.maxDistance = 420; controls.target.set(4, -2, 0); controls.autoRotate = state.autoRotate; controls.autoRotateSpeed = 0.45;
+    if (state.sideView) { camera.position.set(4, 4, 228); controls.target.set(4, -2, 0); }
+    scene.add(new THREE.AmbientLight(0xdce6f5, 0.75)); const key = new THREE.PointLight(0xffe1a8, 1.8, 150); key.position.set(22, 32, 30); scene.add(key); const fill = new THREE.PointLight(0x5da9e9, 1.1, 140); fill.position.set(-28, -14, 24); scene.add(fill);
+    const starPositions = new Float32Array(360 * 3); for (let i = 0; i < 360; i += 1) { starPositions[i * 3] = (Math.random() - 0.5) * 160; starPositions[i * 3 + 1] = (Math.random() - 0.5) * 100; starPositions[i * 3 + 2] = (Math.random() - 0.5) * 140 - 15; } const stars = new THREE.BufferGeometry(); stars.setAttribute("position", new THREE.BufferAttribute(starPositions, 3)); scene.add(new THREE.Points(stars, new THREE.PointsMaterial({ color: 0xc9b896, size: 0.22, transparent: true, opacity: 0.35 })));
+    const graph = new THREE.Group(); scene.add(graph); const meshes = new Map<string, THREE.Mesh>(); const labelObjects = new Map<string, CSS2DObject>(); const edgeLines: { edge: AtlasEdge; line: THREE.Line; material: THREE.LineBasicMaterial | THREE.LineDashedMaterial }[] = [];
+    const branchMap = new Map<string, number>(); [...new Set(people.map((p) => p.branch || "erman"))].sort().forEach((branch, index) => branchMap.set(branch, BRANCH_COLORS[index % BRANCH_COLORS.length]));
+    const focusedIds = state.focusedIds ? new Set(state.focusedIds) : null;
+    people.forEach((person) => { const position = layout.get(person.id); if (!position) return; const color = person.color || branchMap.get(person.branch || "erman") || 0xe0b054; const connected = !selectedId || person.id === selectedId || edges.some((edge) => (edge.sourcePersonId === selectedId && edge.targetPersonId === person.id) || (edge.targetPersonId === selectedId && edge.sourcePersonId === person.id)); const inFocus = !focusedIds || focusedIds.has(person.id); const visibleOpacity = connected && inFocus ? 1 : 0.14; const material = new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: person.id === selectedId ? 0.95 : connected && inFocus ? 0.38 : 0.05, roughness: 0.25, metalness: 0.14, transparent: true, opacity: visibleOpacity }); const mesh = new THREE.Mesh(new THREE.SphereGeometry(Math.max(0.65, Math.min(2.2, (person.size || 1) * 1.25)), 32, 24), material); mesh.position.copy(position); mesh.userData.personId = person.id; graph.add(mesh); meshes.set(person.id, mesh);
+      const halo = new THREE.Mesh(new THREE.SphereGeometry(mesh.geometry.boundingSphere?.radius ? mesh.geometry.boundingSphere.radius * 1.35 : 1.4, 20, 20), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.14, depthWrite: false })); mesh.add(halo); if ((person.mediaCount || 0) > 0) { const ring = new THREE.Mesh(new THREE.RingGeometry(1.2, 1.34, 32), new THREE.MeshBasicMaterial({ color: 0xf4d898, side: THREE.DoubleSide, transparent: true, opacity: 0.65 })); ring.rotation.x = Math.PI / 2.6; mesh.add(ring); }
+      const label = document.createElement("button"); label.className = "atlasNodeLabel"; label.style.setProperty("--node-color", hexCss(color)); label.innerHTML = `<strong>${person.shortLabel || person.label}</strong><small>${person.years || ""} ${person.country ? `${countryFlag(person.country)} ${person.place || ""}` : ""}</small>`; label.onclick = (event) => { event.stopPropagation(); onSelect(person.id); }; const labelObject = new CSS2DObject(label); labelObject.position.set(0, 1.8, 0); labelObject.visible = state.showLabels && (connected || person.id === selectedId); mesh.add(labelObject); labelObjects.set(person.id, labelObject);
     });
-    let dragging = false;
-    let lastX = 0;
-    const onPointerDown = (event: PointerEvent) => { dragging = true; lastX = event.clientX; root.setPointerCapture(event.pointerId); };
-    const onPointerUp = () => { dragging = false; };
-    const onPointerMove = (event: PointerEvent) => { if (dragging) group.rotation.y += (event.clientX - lastX) * 0.006; lastX = event.clientX; };
-    const onWheel = (event: WheelEvent) => { camera.position.z = THREE.MathUtils.clamp(camera.position.z + event.deltaY * 0.01, 12, 80); };
-    const onClick = (event: MouseEvent) => { if (dragging) return; const rect = renderer.domElement.getBoundingClientRect(); pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1; pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1; raycaster.setFromCamera(pointer, camera); const hit = raycaster.intersectObjects(nodes)[0]; if (hit?.object.userData.personId) onSelect(hit.object.userData.personId); };
-    root.addEventListener("pointerdown", onPointerDown); root.addEventListener("pointerup", onPointerUp); root.addEventListener("pointermove", onPointerMove); root.addEventListener("wheel", onWheel, { passive: true }); root.addEventListener("click", onClick);
-    const resize = () => { camera.aspect = root.clientWidth / Math.max(root.clientHeight, 1); camera.updateProjectionMatrix(); renderer.setSize(root.clientWidth, root.clientHeight); };
-    window.addEventListener("resize", resize);
-    const bounds = new THREE.Box3().setFromObject(group);
-    group.position.sub(bounds.getCenter(new THREE.Vector3()));
-    const graphSize = bounds.getSize(new THREE.Vector3());
-    camera.position.z = THREE.MathUtils.clamp(Math.max(graphSize.x, graphSize.y) * 1.15, 24, 58);
-    let frame = 0;
-    const animate = () => { frame = requestAnimationFrame(animate); rings.forEach((ring, index) => { ring.rotation.z += 0.0008 * (index + 1); }); renderer.render(scene, camera); };
-    animate();
-    return () => { cancelAnimationFrame(frame); window.removeEventListener("resize", resize); root.removeEventListener("pointerdown", onPointerDown); root.removeEventListener("pointerup", onPointerUp); root.removeEventListener("pointermove", onPointerMove); root.removeEventListener("wheel", onWheel); root.removeEventListener("click", onClick); renderer.dispose(); lineGeometry.dispose(); root.replaceChildren(); };
-  }, [edges, layout, people, selectedId, onSelect]);
-
-  return <div ref={host} style={{ position: "absolute", inset: 0 }} aria-label="Three.js Family Atlas scene" />;
+    const branchGroups = new Map<string, THREE.Vector3[]>(); people.forEach((person) => { const point = layout.get(person.id); if (point) branchGroups.set(person.branch || "erman", [...(branchGroups.get(person.branch || "erman") || []), point]); });
+    branchGroups.forEach((points, branch) => { if (points.length < 3) return; const center = points.reduce((sum, point) => sum.add(point), new THREE.Vector3()).multiplyScalar(1 / points.length); const rx = Math.max(7, ...points.map((point) => Math.abs(point.x - center.x) + 4)); const rz = Math.max(5, ...points.map((point) => Math.abs(point.z - center.z) + 3)); const island = new THREE.Group(); island.position.set(center.x, Math.min(...points.map((point) => point.y)) - 2.4, center.z); const disc = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshBasicMaterial({ color: branchMap.get(branch) || 0xe0b054, transparent: true, opacity: 0.075, side: THREE.DoubleSide, depthWrite: false })); disc.rotation.x = -Math.PI / 2; disc.scale.set(rx, rz, 1); island.add(disc); const ringPoints = Array.from({ length: 65 }, (_, index) => { const angle = (index / 64) * Math.PI * 2; return new THREE.Vector3(Math.cos(angle) * rx, 0.05, Math.sin(angle) * rz); }); island.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ringPoints), new THREE.LineBasicMaterial({ color: branchMap.get(branch) || 0xe0b054, transparent: true, opacity: 0.3 }))); graph.add(island); const beacon = document.createElement("div"); beacon.className = "atlasBranchBeacon"; beacon.textContent = `${branch} · ${points.length}`; const beaconObject = new CSS2DObject(beacon); beaconObject.position.set(center.x, Math.max(...points.map((point) => point.y)) + 4.5, center.z); scene.add(beaconObject); });
+    const generations = [...new Set(people.map((p) => p.generation ?? 0))]; generations.forEach((generation) => { const ring = new THREE.Mesh(new THREE.RingGeometry(33.5, 33.65, 96), new THREE.MeshBasicMaterial({ color: 0xe0b054, side: THREE.DoubleSide, transparent: true, opacity: 0.09 })); ring.rotation.x = Math.PI / 2; ring.position.y = generationY(generation); graph.add(ring); const el = document.createElement("div"); el.className = "atlasGenerationLabel"; el.textContent = `ПОКОЛЕНИЕ ${generation + 1}`; const object = new CSS2DObject(el); object.position.set(-38, generationY(generation), 0); scene.add(object); });
+    edges.forEach((edge, index) => { if (!state.activeEdgeTypes.includes(edge.type)) return; const a = layout.get(edge.sourcePersonId); const b = layout.get(edge.targetPersonId); if (!a || !b) return; const inFocus = !focusedIds || (focusedIds.has(edge.sourcePersonId) && focusedIds.has(edge.targetPersonId)); const touchesSelected = !selectedId || edge.sourcePersonId === selectedId || edge.targetPersonId === selectedId; const mid = a.clone().lerp(b, 0.5); mid.z += (index % 2 ? -1 : 1) * Math.min(a.distanceTo(b) * 0.12, 2.8); if (Math.abs(a.y - b.y) < 1) mid.y += 1.4; const curve = new THREE.QuadraticBezierCurve3(a, mid, b); const geometry = new THREE.BufferGeometry().setFromPoints(curve.getPoints(32)); const color = EDGE_COLORS[edge.type] || EDGE_COLORS.parent; const opacity = inFocus && touchesSelected ? 0.88 : inFocus ? 0.22 : 0.04; const material = edge.type === "hypothesis" ? new THREE.LineDashedMaterial({ color, dashSize: 0.75, gapSize: 0.45, transparent: true, opacity }) : new THREE.LineBasicMaterial({ color, transparent: true, opacity }); const line = new THREE.Line(geometry, material); line.userData.edge = edge; if (edge.type === "hypothesis") line.computeLineDistances(); graph.add(line); edgeLines.push({ edge, line, material }); });
+    const raycaster = new THREE.Raycaster(); raycaster.params.Line.threshold = 0.75; const pointer = new THREE.Vector2(); let pointerDown = { x: 0, y: 0 }; const updatePointer = (event: PointerEvent) => { const rect = renderer.domElement.getBoundingClientRect(); pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1; pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1; };
+    const pointerDownHandler = (event: PointerEvent) => { pointerDown = { x: event.clientX, y: event.clientY }; }; const pointerUpHandler = (event: PointerEvent) => { if (Math.hypot(event.clientX - pointerDown.x, event.clientY - pointerDown.y) > 6) return; updatePointer(event); raycaster.setFromCamera(pointer, camera); const hit = raycaster.intersectObjects([...meshes.values()])[0]; if (hit?.object.userData.personId) onSelect(hit.object.userData.personId); else { const edgeHit = raycaster.intersectObjects(edgeLines.map((item) => item.line))[0]; if (edgeHit?.object.userData.edge) onEdgeHover(edgeHit.object.userData.edge); } }; const moveHandler = (event: PointerEvent) => { updatePointer(event); raycaster.setFromCamera(pointer, camera); const hit = raycaster.intersectObjects([...meshes.values()])[0]; if (hit?.object.userData.personId) { onHover(hit.object.userData.personId); onEdgeHover(null); renderer.domElement.style.cursor = "pointer"; return; } onHover(null); const edgeHit = raycaster.intersectObjects(edgeLines.map((item) => item.line))[0]; onEdgeHover(edgeHit?.object.userData.edge || null); renderer.domElement.style.cursor = edgeHit ? "help" : "grab"; };
+    renderer.domElement.addEventListener("pointerdown", pointerDownHandler); renderer.domElement.addEventListener("pointerup", pointerUpHandler); renderer.domElement.addEventListener("pointermove", moveHandler); const resize = () => { camera.aspect = root.clientWidth / Math.max(root.clientHeight, 1); camera.updateProjectionMatrix(); renderer.setSize(root.clientWidth, root.clientHeight); labels.setSize(root.clientWidth, root.clientHeight); }; window.addEventListener("resize", resize);
+    let frame = 0; const animate = () => { frame = requestAnimationFrame(animate); controls.autoRotate = state.autoRotate; controls.update(); renderer.render(scene, camera); labels.render(scene, camera); }; animate();
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("resize", resize); renderer.domElement.removeEventListener("pointerdown", pointerDownHandler); renderer.domElement.removeEventListener("pointerup", pointerUpHandler); renderer.domElement.removeEventListener("pointermove", moveHandler); controls.dispose(); renderer.dispose(); labels.domElement.remove(); root.replaceChildren(); };
+  }, [edges, layout, onEdgeHover, onHover, onSelect, people, selectedId, state.activeEdgeTypes, state.autoRotate]);
+  return <div ref={host} className="atlasScene" aria-label="Интерактивный 3D семейный атлас" />;
 }

@@ -52,6 +52,7 @@ type person struct {
 	Size       *float64        `json:"size"`
 	Place      *string         `json:"place"`
 	Summary    *string         `json:"summary"`
+	MediaCount int             `json:"mediaCount"`
 	Visibility string          `json:"visibility"`
 }
 
@@ -218,7 +219,7 @@ func (a *app) people(w http.ResponseWriter, r *http.Request) {
 			limit = parsed
 		}
 	}
-	query := `SELECT id, legacy_id, name, short_name, years, branch, us_branch, generation, position, size, place, summary, public_visibility::text FROM family_people WHERE deleted_at IS NULL AND public_visibility = 'public' AND ($1 = '' OR name ILIKE '%' || $1 || '%' OR short_name ILIKE '%' || $1 || '%') ORDER BY generation NULLS LAST, lower(COALESCE(short_name, name, legacy_id)) LIMIT $2`
+	query := `SELECT p.id, p.legacy_id, p.name, p.short_name, p.years, p.branch, p.us_branch, p.generation, p.position, p.size, p.place, p.summary, COALESCE(media.media_count, 0), p.public_visibility::text FROM family_people p LEFT JOIN (SELECT person_id, COUNT(*) AS media_count FROM family_person_media GROUP BY person_id) media ON media.person_id = p.id WHERE p.deleted_at IS NULL AND p.public_visibility = 'public' AND ($1 = '' OR p.name ILIKE '%' || $1 || '%' OR p.short_name ILIKE '%' || $1 || '%') ORDER BY p.generation NULLS LAST, lower(COALESCE(p.short_name, p.name, p.legacy_id)) LIMIT $2`
 	rows, err := a.db.Query(r.Context(), query, r.URL.Query().Get("search"), limit)
 	if err != nil {
 		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "people_query_failed"})
@@ -237,7 +238,7 @@ func (a *app) person(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusServiceUnavailable, map[string]string{"error": "database_not_configured"})
 		return
 	}
-	query := `SELECT id, legacy_id, name, short_name, years, branch, us_branch, generation, position, size, place, summary, public_visibility::text FROM family_people WHERE deleted_at IS NULL AND public_visibility = 'public' AND (legacy_id = $1 OR id::text = $1) LIMIT 1`
+	query := `SELECT p.id, p.legacy_id, p.name, p.short_name, p.years, p.branch, p.us_branch, p.generation, p.position, p.size, p.place, p.summary, COALESCE(media.media_count, 0), p.public_visibility::text FROM family_people p LEFT JOIN (SELECT person_id, COUNT(*) AS media_count FROM family_person_media GROUP BY person_id) media ON media.person_id = p.id WHERE p.deleted_at IS NULL AND p.public_visibility = 'public' AND (p.legacy_id = $1 OR p.id::text = $1) LIMIT 1`
 	var item person
 	err := scanPerson(a.db.QueryRow(r.Context(), query, chi.URLParam(r, "id")), &item)
 	if errors.Is(err, pgx.ErrNoRows) {
@@ -310,7 +311,7 @@ func (a *app) facts(w http.ResponseWriter, r *http.Request) {
 type rowScanner interface{ Scan(...any) error }
 
 func scanPerson(row rowScanner, out *person) error {
-	return row.Scan(&out.ID, &out.LegacyID, &out.Name, &out.ShortName, &out.Years, &out.Branch, &out.USBranch, &out.Generation, &out.Position, &out.Size, &out.Place, &out.Summary, &out.Visibility)
+	return row.Scan(&out.ID, &out.LegacyID, &out.Name, &out.ShortName, &out.Years, &out.Branch, &out.USBranch, &out.Generation, &out.Position, &out.Size, &out.Place, &out.Summary, &out.MediaCount, &out.Visibility)
 }
 
 func scanPeople(rows pgx.Rows) ([]person, error) {
