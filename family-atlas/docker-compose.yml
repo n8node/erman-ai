@@ -72,6 +72,11 @@ services:
       dockerfile: Dockerfile
     environment:
       FAMILY_API_URL: http://family-backend:8080
+      FAMILY_SSO_CLIENT_ID: ${FAMILY_SSO_CLIENT_ID:-family-atlas}
+      FAMILY_SSO_CLIENT_SECRET: ${FAMILY_SSO_CLIENT_SECRET:?FAMILY_SSO_CLIENT_SECRET must be set}
+      FAMILY_SSO_REDIRECT_URI: ${FAMILY_SSO_REDIRECT_URI:-https://family.erman.ai/auth/callback}
+      FAMILY_SSO_AUTHORIZE_URL: ${FAMILY_SSO_AUTHORIZE_URL:-https://erman.ai/api/v1/family/sso/authorize}
+      FAMILY_SSO_TOKEN_URL: ${FAMILY_SSO_TOKEN_URL:-https://erman.ai/api/v1/family/sso/token}
     depends_on:
       - family-backend
     networks: [family-internal]

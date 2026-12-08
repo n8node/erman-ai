@@ -114,6 +114,7 @@ func main() {
 	r := chi.NewRouter()
 	r.Get("/health", service.health)
 	r.Route("/api/v1/family", func(r chi.Router) {
+		r.With(service.requireMembership).Get("/auth/me", service.authMe)
 		r.Get("/people", service.people)
 		r.Get("/people/{id}", service.person)
 		r.Get("/relationships", service.relationships)
@@ -300,6 +301,11 @@ func (a *app) requireMembership(next http.Handler) http.Handler {
 		}
 		token := bearerToken(r.Header.Get("Authorization"))
 		if token == "" {
+			if cookie, err := r.Cookie("family_session"); err == nil {
+				token = cookie.Value
+			}
+		}
+		if token == "" {
 			writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "authentication_required"})
 			return
 		}
@@ -325,6 +331,20 @@ func (a *app) requireMembership(next http.Handler) http.Handler {
 		identity.UserID = claims.Subject
 		ctx := context.WithValue(r.Context(), identityContextKey{}, identity)
 		next.ServeHTTP(w, r.WithContext(ctx))
+	})
+}
+
+func (a *app) authMe(w http.ResponseWriter, r *http.Request) {
+	identity, ok := identityFromContext(r.Context())
+	if !ok {
+		writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "authentication_required"})
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]string{
+		"userId":       identity.UserID,
+		"membershipId": identity.MembershipID,
+		"role":         identity.Role,
+		"status":       "active",
 	})
 }
 

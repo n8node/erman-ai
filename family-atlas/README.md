@@ -14,9 +14,23 @@ read-only reference data and is never modified by this project.
 - protected media routes now require a signed Family session token and an
   active `family_memberships` row; private storage delivery is still pending.
 
+Family SSO runtime configuration must contain the same client credentials as
+the Erman AI backend. Keep these values only in the deployment `.env`:
+
+```env
+FAMILY_SSO_CLIENT_ID=family-atlas
+FAMILY_SSO_CLIENT_SECRET=<same value as Erman AI>
+FAMILY_SSO_REDIRECT_URI=https://family.erman.ai/auth/callback
+FAMILY_SESSION_SECRET=<same value as Erman FAMILY_SSO_SHARED_SECRET>
+```
+
+The browser only receives a host-only, HttpOnly `family_session` cookie. The
+client secret and shared signing secret are used by server-side routes/backend
+only and must never be exposed as `NEXT_PUBLIC_*` variables.
+
 ## Family Atlas roadmap status
 
-- [~] SSO handoff through `erman.ai` (issuer-side one-time code/token flow is ready; Family callback/exchange and cookie remain)
+- [~] SSO handoff through `erman.ai` (issuer, PKCE callback, server-side exchange and host-only cookie are ready; membership provisioning and DB integration tests remain)
 - [x] `family_memberships` middleware for protected routes
 - [ ] Authorized Family media delivery
 - [ ] Signed URLs/private media storage
